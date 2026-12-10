@@ -3,2623 +3,1169 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="description" content="대교초등학교 3학년 1반 수학(들이와 무게) 교실 복구 메타버스 웹앱" />
-  <title>대교초 3-1 망가진 교실을 고쳐라!</title>
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Jua & Noto Sans KR -->
+  <title>대교초 3-1 구출작전! 몬스터 호텔 습격</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
   <style>
-    * {
-      box-sizing: border-box;
-      user-select: none;
-      -webkit-user-select: none;
+    :root {
+      --bg-night: #0b1128;
+      --panel-cream: #fffdf5;
+      --panel-border: #252b42;
+      --accent-gold: #ffd43b;
+      --accent-blue: #228be6;
+      --text-dark: #1e2235;
     }
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      font-family: 'Noto Sans KR', sans-serif;
-      background-color: #090e21;
+    * { box-sizing: border-box; user-select: none; -webkit-user-select: none; margin: 0; padding: 0; }
+    body, html { width: 100%; height: 100%; overflow: hidden; background-color: var(--bg-night); font-family: 'Noto Sans KR', sans-serif; color: var(--text-dark); }
+    .screen { position: fixed; inset: 0; width: 100%; height: 100%; display: none; flex-direction: column; }
+    .screen.active { display: flex; }
+
+    /* TITLE SCREEN */
+    #title-screen {
+      background: radial-gradient(circle at 50% 25%, #1d2b64 0%, #0d1333 65%, #070a1c 100%);
+      align-items: center; justify-content: space-between; padding: 16px 20px 24px; position: relative; overflow: hidden;
     }
-    .font-game {
-      font-family: 'Jua', sans-serif;
-      letter-spacing: 0.4px;
+    #title-bg-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+    .top-utility-bar { position: relative; z-index: 5; width: 100%; display: flex; justify-content: flex-end; gap: 8px; }
+    .util-btn {
+      background: rgba(20, 28, 58, 0.85); border: 2px solid rgba(255, 255, 255, 0.25); color: #fff;
+      padding: 6px 12px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer;
     }
-    .text-stroke-blue {
-      text-shadow:
-        -2px -2px 0 #1e3a8a,
-         2px -2px 0 #1e3a8a,
-        -2px  2px 0 #1e3a8a,
-         2px  2px 0 #1e3a8a,
-         0px  5px 0 #172554,
-         0px 10px 20px rgba(0, 0, 0, 0.75);
+    .title-hero { position: relative; z-index: 5; text-align: center; display: flex; flex-direction: column; align-items: center; }
+    .event-pill {
+      background: linear-gradient(180deg, #ffe066, #fcc419); color: #212529; font-weight: 900;
+      font-size: clamp(13px, 2vw, 16px); padding: 6px 20px; border-radius: 999px; border: 3px solid #2b2f45;
+      box-shadow: 0 4px 0 #2b2f45; margin-bottom: 10px;
     }
-    .cream-card {
-      background-color: #FDF8E2;
-      border: 4px solid #0f172a;
-      box-shadow: 0 10px 0 #0f172a, 0 20px 35px rgba(0, 0, 0, 0.6);
+    .main-logo-title {
+      font-family: 'Jua', sans-serif; font-size: clamp(32px, 5.8vw, 60px); color: #ffffff;
+      text-shadow: 0 4px 0 #1b2447, 0 8px 18px rgba(0,0,0,0.65); line-height: 1.15; margin-bottom: 8px;
     }
-    .btn-3d {
-      border: 3px solid #0f172a;
-      box-shadow: 0 5px 0 #0f172a;
-      transition: transform 0.1s, box-shadow 0.1s;
+    .main-logo-title span { color: #ffd43b; }
+    .episode-banner {
+      background: rgba(16, 23, 52, 0.88); border: 2px solid #5c7cfa; color: #dbe4ff;
+      padding: 7px 20px; border-radius: 12px; font-size: clamp(13px, 1.9vw, 16px); font-weight: 700;
     }
-    .btn-3d:active {
-      transform: translateY(3px);
-      box-shadow: 0 2px 0 #0f172a;
+    .school-illustration-wrap { position: relative; z-index: 4; width: min(760px, 94vw); height: clamp(200px, 34vh, 300px); display: flex; align-items: flex-end; justify-content: center; }
+    #school-pixel-canvas { width: 100%; height: 100%; object-fit: contain; }
+    .title-bottom-area { position: relative; z-index: 6; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .start-cta-btn {
+      width: min(440px, 88vw); padding: 15px 28px; font-family: 'Jua', sans-serif; font-size: clamp(24px, 3.6vw, 34px);
+      color: #fff; background: linear-gradient(180deg, #339af0 0%, #1c7ed6 100%); border: 4px solid #18223f;
+      border-radius: 18px; box-shadow: 0 7px 0 #18223f; cursor: pointer;
     }
-    .border-3 {
-      border-width: 3px;
+    .press-any-hint { color: #bac8ff; font-size: 13px; font-weight: 700; }
+
+    /* MODALS */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(9, 13, 32, 0.78); backdrop-filter: blur(4px);
+      z-index: 50; display: none; align-items: center; justify-content: center; padding: 16px;
     }
-    .pixelated {
-      image-rendering: pixelated;
+    .modal-overlay.active { display: flex; }
+    .retro-card {
+      background: var(--panel-cream); border: 4px solid var(--panel-border); border-radius: 24px;
+      box-shadow: 0 10px 0 var(--panel-border); width: min(640px, 95vw); max-height: 92vh; overflow-y: auto; padding: 24px;
     }
-    /* 세로 분수 스타일 (분자 / 가로선 / 분모) */
-    .mixed-frac {
-      display: inline-flex;
-      align-items: center;
-      vertical-align: middle;
-      gap: 2px;
-      margin: 0 2px;
+    .card-header-title { font-family: 'Jua', sans-serif; font-size: clamp(22px, 3.2vw, 28px); text-align: center; margin-bottom: 14px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 12px; margin-bottom: 14px; }
+    .input-group label { display: block; font-size: 13px; font-weight: 900; color: #364fc7; margin-bottom: 6px; }
+    .retro-input, .retro-select {
+      width: 100%; padding: 12px 14px; font-size: 16px; font-weight: 700; border: 3px solid #252b42; border-radius: 14px; background: #fff;
     }
-    .mixed-whole {
-      font-weight: 900;
-      line-height: 1;
+    .avatar-preview-box {
+      display: flex; align-items: center; justify-content: center; gap: 18px; background: #edf2ff;
+      border: 3px dashed #748ffc; border-radius: 16px; padding: 12px; margin-bottom: 16px;
     }
-    .frac {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      vertical-align: middle;
-      line-height: 1.05;
-      font-size: 0.86em;
-      font-weight: 900;
-      margin: 0 2px;
+    .color-swatches { display: flex; gap: 8px; margin-top: 6px; }
+    .swatch { width: 28px; height: 28px; border-radius: 50%; border: 3px solid #252b42; cursor: pointer; }
+    .swatch.selected { transform: scale(1.18); box-shadow: 0 0 0 3px #ffd43b; }
+    .verify-box { background: #fff9db; border: 3px solid #f59f00; border-radius: 16px; padding: 16px; margin-bottom: 16px; }
+    .guide-list-box { background: #fff; border: 3px solid #252b42; border-radius: 16px; padding: 14px 18px; margin: 14px 0 18px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; font-weight: 700; }
+    .guide-tag { background: #3b5bdb; color: #fff; padding: 3px 9px; border-radius: 8px; font-size: 13px; margin-right: 6px; }
+    .action-btn {
+      width: 100%; padding: 14px 20px; font-family: 'Jua', sans-serif; font-size: 21px; color: #1e2235;
+      background: linear-gradient(180deg, #ffe066, #fcc419); border: 3px solid #252b42; border-radius: 16px;
+      box-shadow: 0 5px 0 #252b42; cursor: pointer;
     }
-    .frac-num {
-      padding: 0 4px 1px;
-      border-bottom: 2px solid currentColor;
-      text-align: center;
-      display: block;
+    .action-btn.blue { background: linear-gradient(180deg, #4dabf7, #228be6); color: #fff; }
+
+    /* GAMEPLAY */
+    #game-screen { background: #141829; position: relative; }
+    #game-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .hud-top {
+      position: absolute; top: 10px; left: 10px; right: 10px; z-index: 15;
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; pointer-events: none;
     }
-    .frac-den {
-      padding: 1px 4px 0;
-      text-align: center;
-      display: block;
+    .hud-top > * { pointer-events: auto; }
+    .hud-left-cluster, .hud-right-cluster { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .timer-badge, .location-badge {
+      background: rgba(255, 253, 245, 0.95); border: 3px solid #252b42; border-radius: 14px; padding: 6px 14px; box-shadow: 0 4px 0 #252b42; font-weight: 900;
     }
-    @keyframes shakeAnim {
-      0%, 100% { transform: translateX(0); }
-      20%, 60% { transform: translateX(-7px); }
-      40%, 80% { transform: translateX(7px); }
+    .timer-badge .lbl { font-size: 10px; color: #868e96; }
+    .timer-badge .val { font-family: 'Jua', sans-serif; font-size: 20px; }
+    .quest-ticker {
+      background: rgba(25, 32, 62, 0.92); border: 3px solid #ffd43b; border-radius: 14px; padding: 8px 16px;
+      color: #fff; font-size: 13px; font-weight: 700; max-width: 440px;
     }
-    .animate-shake {
-      animation: shakeAnim 0.35s ease-in-out;
+    .power-status-box {
+      background: rgba(25, 32, 62, 0.92); border: 3px solid #252b42; border-radius: 14px; padding: 6px 12px; color: #ffd43b; display: flex; align-items: center; gap: 8px;
+    }
+    .snack-slots { display: flex; gap: 4px; }
+    .snack-slot { width: 15px; height: 19px; border-radius: 4px; background: rgba(255,255,255,0.16); border: 1.5px solid rgba(255,255,255,0.4); }
+    .snack-slot.filled { background: linear-gradient(180deg, #ffe066, #f59f00); border-color: #fff; }
+
+    .quest-sidebar {
+      position: absolute; top: 76px; left: 10px; z-index: 14; width: 176px;
+      background: rgba(255, 253, 245, 0.94); border: 3px solid #252b42; border-radius: 16px; padding: 10px; box-shadow: 0 5px 0 #252b42;
+    }
+    .sidebar-title { font-family: 'Jua', sans-serif; font-size: 14px; margin-bottom: 8px; display: flex; justify-content: space-between; }
+    .quest-step-list { display: flex; flex-direction: column; gap: 6px; }
+    .q-step-btn {
+      width: 100%; text-align: left; background: #f1f3f5; border: 2px solid #adb5bd; border-radius: 10px;
+      padding: 6px 8px; font-size: 12px; font-weight: 800; color: #495057; cursor: pointer; display: flex; justify-content: space-between;
+    }
+    .q-step-btn.active { background: #fff3bf; border-color: #f59f00; color: #1e2235; }
+    .q-step-btn.done { background: #ebfbee; border-color: #40c057; color: #2b8a3e; }
+
+    .right-panel { position: absolute; top: 76px; right: 10px; z-index: 14; width: 172px; display: flex; flex-direction: column; gap: 8px; }
+    .minimap-card, .bag-card {
+      background: rgba(255, 253, 245, 0.94); border: 3px solid #252b42; border-radius: 16px; padding: 8px; box-shadow: 0 5px 0 #252b42;
+    }
+    #minimap-canvas { width: 100%; height: 90px; border-radius: 10px; border: 2px solid #252b42; background: #1b223c; display: block; }
+    .snack-bag-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; margin-top: 6px; }
+    .snack-item-chip { background: #f8f9fa; border: 2px solid #dee2e6; border-radius: 8px; padding: 4px; font-size: 11px; font-weight: 800; text-align: center; color: #868e96; }
+    .snack-item-chip.unlocked { background: #fff9db; border-color: #fcc419; color: #1e2235; }
+    .snack-item-chip.eaten { background: #f3f0ff; border-color: #845ef7; color: #5f3dc4; }
+    .eat-all-btn {
+      width: 100%; margin-top: 6px; padding: 6px; border-radius: 9px; border: 2px solid #252b42;
+      background: linear-gradient(180deg, #ff922b, #f76707); color: #fff; font-family: 'Jua', sans-serif; font-size: 13px; cursor: pointer; display: none;
+    }
+    .eat-all-btn.ready { display: block; }
+
+    .controls-layer { position: absolute; bottom: 18px; left: 18px; right: 18px; z-index: 30; display: flex; justify-content: space-between; align-items: flex-end; pointer-events: none; }
+    .joystick-zone {
+      width: 124px; height: 124px; border-radius: 50%; background: rgba(255, 255, 255, 0.25);
+      border: 4px solid rgba(255, 255, 255, 0.7); position: relative; pointer-events: auto; touch-action: none;
+    }
+    .joystick-knob {
+      width: 54px; height: 54px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ffffff, #ced4da);
+      border: 3px solid #252b42; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none;
+    }
+    .action-buttons-cluster { display: flex; gap: 12px; align-items: flex-end; pointer-events: auto; }
+    .circle-ctrl-btn {
+      width: 74px; height: 74px; border-radius: 50%; border: 4px solid #252b42; font-family: 'Jua', sans-serif;
+      font-size: 16px; color: #fff; box-shadow: 0 6px 0 #252b42; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .btn-interact { background: linear-gradient(180deg, #ffd43b, #f08c00); color: #1e2235; width: 84px; height: 84px; font-size: 18px; }
+    .btn-jump { background: linear-gradient(180deg, #4dabf7, #1c7ed6); }
+
+    /* FRACTION DISPLAY */
+    .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 3px; font-weight: 900; line-height: 1.05; }
+    .frac .top { border-bottom: 2px solid currentColor; padding: 0 4px 1px; }
+    .frac .bottom { padding: 1px 4px 0; }
+
+    /* QUIZ MODAL */
+    .quiz-badge-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .quiz-category-pill { background: #7048e8; color: #fff; padding: 5px 14px; border-radius: 999px; font-size: 13px; font-weight: 900; }
+    .quiz-category-pill.bonus { background: linear-gradient(90deg, #f59f00, #e8590c); }
+    .quiz-reward-pill { background: #fff3bf; border: 2px solid #f59f00; color: #d9480f; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 900; }
+    .quiz-story-bubble { background: #f3f0ff; border: 2px solid #b197fc; border-radius: 14px; padding: 10px 14px; font-size: 14px; font-weight: 700; color: #3b287c; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+    .quiz-question-box { background: #fff; border: 3px solid #252b42; border-radius: 16px; padding: 16px; margin-bottom: 14px; }
+    .quiz-q-text { font-size: 17px; font-weight: 900; line-height: 1.5; margin-bottom: 10px; }
+    .quiz-visual-box { background: #f8f9fa; border: 2px dashed #adb5bd; border-radius: 12px; padding: 12px; text-align: center; margin-top: 8px; }
+    .quiz-options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .quiz-opt-btn {
+      background: #fff; border: 3px solid #252b42; border-radius: 14px; padding: 12px 14px; font-size: 16px;
+      font-weight: 800; text-align: left; cursor: pointer; box-shadow: 0 4px 0 #252b42;
+    }
+    .quiz-opt-btn.correct { background: #d3f9d8; border-color: #2b8a3e; }
+    .quiz-opt-btn.wrong { background: #ffe3e3; border-color: #c92a2a; }
+    .quiz-input-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: center; margin-bottom: 12px; }
+    .quiz-num-input { width: 110px; padding: 10px; font-size: 18px; font-weight: 900; text-align: center; border: 3px solid #252b42; border-radius: 12px; }
+    .quiz-feedback { border-radius: 12px; padding: 10px 14px; font-size: 14px; font-weight: 800; display: none; margin-top: 8px; }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.ok { background: #d3f9d8; color: #2b8a3e; border: 2px solid #40c057; }
+    .quiz-feedback.err { background: #fff5f5; color: #c92a2a; border: 2px solid #fa5252; }
+
+    /* ENDING SCREEN */
+    #ending-screen { background: radial-gradient(circle at 50% 20%, #3b287c 0%, #161b33 70%, #0b0e1d 100%); align-items: center; justify-content: center; padding: 16px; overflow-y: auto; }
+    .ending-card { background: var(--panel-cream); border: 4px solid #252b42; border-radius: 26px; box-shadow: 0 12px 0 #252b42; width: min(740px, 96vw); max-height: 94vh; overflow-y: auto; padding: 24px; }
+    .score-summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0; }
+    .score-box { background: #edf2ff; border: 3px solid #3b5bdb; border-radius: 16px; padding: 12px 8px; text-align: center; }
+    .score-box .s-lbl { font-size: 12px; font-weight: 900; color: #495057; }
+    .score-box .s-val { font-family: 'Jua', sans-serif; font-size: clamp(20px, 3vw, 28px); margin-top: 4px; }
+    .ranking-table-wrap { background: #fff; border: 3px solid #252b42; border-radius: 16px; overflow: hidden; margin: 10px 0 14px; }
+    table.rank-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    table.rank-table th { background: #252b42; color: #ffd43b; padding: 10px 8px; font-weight: 900; }
+    table.rank-table td { padding: 10px 8px; text-align: center; border-bottom: 1px solid #e9ecef; font-weight: 700; }
+    table.rank-table tr.me-row { background: #fff9db; font-weight: 900; }
+    .toast-banner {
+      position: fixed; top: 74px; left: 50%; transform: translateX(-50%); background: #252b42; color: #ffd43b;
+      border: 3px solid #ffd43b; padding: 10px 22px; border-radius: 999px; font-family: 'Jua', sans-serif; font-size: 16px; z-index: 80; display: none;
     }
   </style>
 </head>
 <body>
-  <!-- ==================== 1. 타이틀 화면 (비오는 밤 + 대교초 4층 교사) ==================== -->
-  <div id="title-screen" class="fixed inset-0 z-50 flex flex-col justify-between bg-gradient-to-b from-[#070b19] via-[#0f1936] to-[#162447] overflow-hidden">
-    <canvas id="title-bg-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
 
-    <!-- 비구름 & 초승달 -->
-    <div class="absolute top-4 left-3 sm:left-8 z-10 pointer-events-none flex items-center">
-      <svg width="130" height="84" viewBox="0 0 130 84" class="drop-shadow-[0_4px_12px_rgba(0,0,0,0.6)]">
-        <path d="M36 12 A24 24 0 1 0 56 48 A19 19 0 1 1 36 12 Z" fill="#fef08a" opacity="0.55"/>
-        <ellipse cx="62" cy="48" rx="34" ry="16" fill="#1e293b" />
-        <ellipse cx="88" cy="52" rx="28" ry="14" fill="#334155" />
-        <ellipse cx="44" cy="54" rx="26" ry="13" fill="#0f172a" />
-      </svg>
+  <div id="toast" class="toast-banner"></div>
+
+  <!-- 1. TITLE SCREEN -->
+  <section id="title-screen" class="screen active">
+    <canvas id="title-bg-canvas"></canvas>
+    <div class="top-utility-bar">
+      <button class="util-btn" id="btn-sound-toggle">🔊 소리 켜짐</button>
+      <button class="util-btn" id="btn-fullscreen">⛶ 전체 화면</button>
     </div>
-
-    <!-- 상단 유틸리티 바 -->
-    <div class="relative z-10 flex justify-end items-center p-3 sm:p-4 gap-2">
-      <div class="bg-[#0f172a]/85 border border-sky-400/50 text-sky-200 font-bold px-3 py-1.5 rounded-xl text-xs sm:text-sm flex items-center gap-1.5">
-        <span>🌧️</span>
-        <span>비오는 밤</span>
-      </div>
-      <button onclick="toggleSound()" class="bg-[#2563eb] hover:bg-blue-500 text-white font-bold px-3.5 py-2 rounded-xl border-2 border-[#1e3a8a] shadow-[0_3px_0_#1e3a8a] text-xs sm:text-sm flex items-center gap-1.5 active:translate-y-0.5 transition cursor-pointer">
-        <span id="sound-icon-title">🔊</span>
-        <span id="sound-text-title">소리 켜짐</span>
-      </button>
-      <button onclick="toggleFullscreen()" class="bg-[#2563eb] hover:bg-blue-500 text-white font-bold px-3.5 py-2 rounded-xl border-2 border-[#1e3a8a] shadow-[0_3px_0_#1e3a8a] text-xs sm:text-sm flex items-center gap-1.5 active:translate-y-0.5 transition cursor-pointer">
-        <span>⛶</span>
-        <span>전체 화면</span>
-      </button>
+    <div class="title-hero">
+      <div class="event-pill">대교초등학교 3학년 1반 교실 복구 작전</div>
+      <h1 class="main-logo-title">몬스터 호텔 습격!<br><span>망가진 교실을 고쳐라!</span></h1>
+      <div class="episode-banner">에피소드 1 · 비 오는 밤, 간식을 얻어 파워업하고 교실을 복구하라!</div>
     </div>
-
-    <!-- 중앙 타이틀 및 대교초등학교 건물 일러스트 -->
-    <div class="relative z-10 flex flex-col items-center text-center px-3 my-auto w-full">
-      <div class="bg-gradient-to-b from-[#fde047] to-[#eab308] text-slate-900 font-game text-sm sm:text-lg px-5 py-1.5 rounded-xl border-2 border-[#713f12] shadow-[0_4px_0_#713f12] mb-2">
-        대교초등학교 3학년 1반 메타버스
-      </div>
-
-      <h1 class="font-game text-3xl sm:text-5xl md:text-[54px] text-white text-stroke-blue tracking-tight leading-tight mb-2">
-        망가진 교실을 고쳐라!
-      </h1>
-
-      <div class="bg-[#0f172a]/90 text-sky-100 border-2 border-[#38bdf8] rounded-xl px-5 py-1.5 text-xs sm:text-base font-bold shadow-lg mb-2.5">
-        에피소드 1 · 비오는 밤, 몬스터 호텔로부터 우리 반 교실을 복구하라
-      </div>
-
-      <!-- 4층 대교초등학교 본관 일러스트 -->
-      <div class="w-full max-w-4xl mx-auto relative">
-        <svg viewBox="0 0 800 320" class="w-full h-auto max-h-[41vh] drop-shadow-[0_14px_24px_rgba(0,0,0,0.75)]">
-          <!-- 뒷산 -->
-          <path d="M0 175 Q95 110 210 175 Z" fill="#122b21" />
-          <path d="M580 175 Q700 105 800 175 Z" fill="#122b21" />
-
-          <!-- 대교초 교표 -->
-          <g transform="translate(115, 4)">
-            <circle cx="42" cy="42" r="39" fill="#ffffff" stroke="#1e293b" stroke-width="4" />
-            <circle cx="42" cy="42" r="31" fill="none" stroke="#16a34a" stroke-width="4" stroke-dasharray="46 16" stroke-dashoffset="-10" />
-            <path d="M42 15 L23 56 L42 45 L61 56 Z" fill="#1d4ed8" />
-            <path d="M26 36 Q42 29 58 36" fill="none" stroke="#38bdf8" stroke-width="3.5" />
-            <rect x="25" y="51" width="34" height="12" rx="3" fill="#15803d" />
-            <text x="42" y="60" text-anchor="middle" fill="#fef08a" font-size="9.5" font-weight="900">대교</text>
-          </g>
-
-          <!-- 대교초등학교 현판 -->
-          <g transform="translate(220, 14)">
-            <rect x="0" y="0" width="340" height="42" fill="#64748b" stroke="#1e293b" stroke-width="3" />
-            <rect x="4" y="4" width="332" height="4" fill="#94a3b8" />
-            <text x="170" y="30" text-anchor="middle" fill="#0f172a" font-family="Jua, sans-serif" font-size="28" letter-spacing="5">대교초등학교</text>
-          </g>
-
-          <!-- 왼쪽 강당 건물 -->
-          <g transform="translate(0, 74)">
-            <path d="M0 12 Q65 -6 132 12 L132 22 L0 22 Z" fill="#475569" stroke="#1e293b" stroke-width="2" />
-            <rect x="0" y="22" width="132" height="156" fill="#334155" stroke="#0f172a" stroke-width="2.5" />
-            <g stroke="#1e293b" stroke-width="2">
-              <line x1="22" y1="22" x2="22" y2="178" />
-              <line x1="44" y1="22" x2="44" y2="178" />
-              <line x1="66" y1="22" x2="66" y2="178" />
-              <line x1="88" y1="22" x2="88" y2="178" />
-              <line x1="110" y1="22" x2="110" y2="178" />
-            </g>
-            <rect x="34" y="100" width="28" height="48" fill="#475569" stroke="#94a3b8" stroke-width="2" />
-            <line x1="48" y1="100" x2="48" y2="148" stroke="#94a3b8" stroke-width="1.5" />
-            <line x1="34" y1="124" x2="62" y2="124" stroke="#94a3b8" stroke-width="1.5" />
-            <rect x="74" y="100" width="28" height="48" fill="#475569" stroke="#94a3b8" stroke-width="2" />
-            <line x1="88" y1="100" x2="88" y2="148" stroke="#94a3b8" stroke-width="1.5" />
-            <line x1="74" y1="124" x2="102" y2="124" stroke="#94a3b8" stroke-width="1.5" />
-          </g>
-
-          <!-- 본관 4층 벽돌 건물 -->
-          <g transform="translate(132, 62)">
-            <rect x="-4" y="0" width="672" height="9" fill="#4a2c22" stroke="#1f110c" stroke-width="2" />
-            <rect x="0" y="9" width="668" height="181" fill="#693d30" stroke="#1f110c" stroke-width="2.5" />
-
-            <!-- 층 구분선 -->
-            <rect x="0" y="48" width="668" height="5" fill="#4a2c22" />
-            <rect x="0" y="90" width="668" height="5" fill="#4a2c22" />
-            <rect x="0" y="132" width="668" height="5" fill="#4a2c22" />
-
-            <!-- 만국기 -->
-            <g transform="translate(185, 9)">
-              <polygon points="0,0 12,0 6,11" fill="#ef4444" />
-              <polygon points="14,0 26,0 20,11" fill="#facc15" />
-              <polygon points="28,0 40,0 34,11" fill="#22c55e" />
-              <polygon points="42,0 54,0 48,11" fill="#3b82f6" />
-              <polygon points="56,0 68,0 62,11" fill="#a855f7" />
-              <polygon points="70,0 82,0 76,11" fill="#f97316" />
-            </g>
-
-            <!-- 세로 현수막 장식 -->
-            <rect x="442" y="-10" width="12" height="58" fill="#b91c1c" />
-            <rect x="488" y="-10" width="12" height="58" fill="#ca8a04" />
-            <rect x="564" y="-10" width="12" height="58" fill="#2563eb" />
-            <rect x="612" y="-10" width="12" height="58" fill="#15803d" />
-
-            <!-- 4층 창문 -->
-            <g transform="translate(22, 15)">
-              <rect x="0" y="0" width="126" height="27" fill="#fde68a" stroke="#451a03" stroke-width="2" />
-              <path d="M31 0 V27 M63 0 V27 M95 0 V27 M0 13.5 H126" stroke="#78350f" stroke-width="1.5" />
-              <!-- 깨진 창문 1 -->
-              <rect x="172" y="0" width="84" height="27" fill="#334155" stroke="#1e293b" stroke-width="2" />
-              <path d="M200 0 V27 M228 0 V27 M172 13.5 H256" stroke="#94a3b8" stroke-width="1.5" />
-              <polygon points="184,0 212,0 202,16 192,11" fill="#090d16" />
-              <polyline points="178,24 192,11 202,16 218,6 226,22" fill="none" stroke="#e2e8f0" stroke-width="1.4" />
-
-              <rect x="278" y="0" width="84" height="27" fill="#475569" stroke="#1e293b" stroke-width="2" />
-              <path d="M306 0 V27 M334 0 V27 M278 13.5 H362" stroke="#94a3b8" stroke-width="1.5" />
-              <rect x="384" y="0" width="84" height="27" fill="#fde68a" stroke="#451a03" stroke-width="2" />
-              <path d="M412 0 V27 M440 0 V27 M384 13.5 H468" stroke="#78350f" stroke-width="1.5" />
-              <rect x="492" y="0" width="84" height="27" fill="#fde68a" stroke="#451a03" stroke-width="2" />
-              <path d="M520 0 V27 M548 0 V27 M492 13.5 H576" stroke="#78350f" stroke-width="1.5" />
-            </g>
-
-            <!-- 3층 창문 -->
-            <g transform="translate(22, 57)">
-              <rect x="0" y="0" width="126" height="27" fill="#fde68a" stroke="#451a03" stroke-width="2" />
-              <path d="M31 0 V27 M63 0 V27 M95 0 V27 M0 13.5 H126" stroke="#78350f" stroke-width="1.5" />
-              <rect x="172" y="0" width="84" height="27" fill="#fde68a" stroke="#451a03" stroke-width="2" />
-              <path d="M200 0 V27 M228 0 V27 M172 13.5 H256" stroke="#78350f" stroke-width="1.5" />
-              <rect x="278" y="0" width="84" height="27" fill="#475569" stroke="#1e293b" stroke-width="2" />
-              <path d="M306 0 V27 M334 0 V27 M278 13.5 H362" stroke="#94a3b8" stroke-width="1.5" />
-              <!-- 깨진 창문 2 -->
-              <rect x="384" y="0" width="84" height="27" fill="#fde68a" stroke="#451a03" stroke-width="2" />
-              <path d="M412 0 V27 M440 0 V27 M384 13.5 H468" stroke="#78350f" stroke-width="1.5" />
-              <polygon points="414,4 438,2 434,23 410,19" fill="#0f172a" />
-              <polyline points="402,2 414,4 405,25 M438,2 452,18 M434,23 446,27" fill="none" stroke="#ffffff" stroke-width="1.5" />
-
-              <rect x="492" y="0" width="84" height="27" fill="#fde68a" stroke="#451a03" stroke-width="2" />
-              <path d="M520 0 V27 M548 0 V27 M492 13.5 H576" stroke="#78350f" stroke-width="1.5" />
-            </g>
-
-            <!-- 2층 창문 -->
-            <g transform="translate(22, 99)">
-              <!-- 깨진 창문 3 -->
-              <rect x="0" y="0" width="126" height="27" fill="#fde68a" stroke="#451a03" stroke-width="2" />
-              <path d="M31 0 V27 M63 0 V27 M95 0 V27 M0 13.5 H126" stroke="#78350f" stroke-width="1.5" />
-              <polygon points="65,14 93,14 88,27 68,27" fill="#0f172a" />
-              <polyline points="56,4 65,14 52,24 M93,14 106,5" fill="none" stroke="#ffffff" stroke-width="1.5" />
-
-              <rect x="172" y="0" width="84" height="27" fill="#fde68a" stroke="#451a03" stroke-width="2" />
-              <path d="M200 0 V27 M228 0 V27 M172 13.5 H256" stroke="#78350f" stroke-width="1.5" />
-              <rect x="278" y="0" width="84" height="27" fill="#fde68a" stroke="#451a03" stroke-width="2" />
-              <path d="M306 0 V27 M334 0 V27 M278 13.5 H362" stroke="#78350f" stroke-width="1.5" />
-              <rect x="384" y="0" width="84" height="27" fill="#fde68a" stroke="#451a03" stroke-width="2" />
-              <path d="M412 0 V27 M440 0 V27 M384 13.5 H468" stroke="#78350f" stroke-width="1.5" />
-              <rect x="492" y="0" width="84" height="27" fill="#fde68a" stroke="#451a03" stroke-width="2" />
-              <path d="M520 0 V27 M548 0 V27 M492 13.5 H576" stroke="#78350f" stroke-width="1.5" />
-            </g>
-
-            <!-- 1층 창문 -->
-            <g transform="translate(22, 143)">
-              <rect x="0" y="0" width="96" height="34" fill="#475569" stroke="#1e293b" stroke-width="2" />
-              <path d="M32 0 V34 M64 0 V34 M0 17 H96" stroke="#94a3b8" stroke-width="1.5" />
-              <rect x="406" y="0" width="84" height="34" fill="#fde68a" stroke="#451a03" stroke-width="2" />
-              <path d="M434 0 V34 M462 0 V34 M406 17 H490" stroke="#78350f" stroke-width="1.5" />
-              <!-- 깨진 창문 4 -->
-              <rect x="514" y="0" width="84" height="34" fill="#fde68a" stroke="#451a03" stroke-width="2" />
-              <path d="M542 0 V34 M570 0 V34 M514 17 H598" stroke="#78350f" stroke-width="1.5" />
-              <polygon points="544,3 568,3 563,16 547,16" fill="#0f172a" />
-              <polyline points="534,14 544,3 M568,3 582,15 M555,16 550,31" fill="none" stroke="#ffffff" stroke-width="1.5" />
-            </g>
-
-            <!-- 중앙 현관 -->
-            <g transform="translate(202, 132)">
-              <rect x="-12" y="0" width="218" height="8" fill="#0f172a" />
-              <rect x="0" y="8" width="194" height="50" fill="#334155" stroke="#0f172a" stroke-width="2" />
-              <rect x="8" y="13" width="178" height="14" fill="#93c5fd" />
-              <text x="97" y="23" text-anchor="middle" fill="#1e3a8a" font-size="8.5" font-weight="900">나의 꿈을 가꾸는 따뜻한 대교교육</text>
-              <rect x="34" y="30" width="126" height="10" fill="#0f172a" />
-              <text x="97" y="37.5" text-anchor="middle" fill="#fde047" font-size="7" font-weight="bold">행복한 대교교육</text>
-              <rect x="44" y="42" width="106" height="16" fill="#ca8a04" stroke="#713f12" stroke-width="1.5" />
-              <line x1="79" y1="42" x2="79" y2="58" stroke="#713f12" stroke-width="1.5" />
-              <line x1="115" y1="42" x2="115" y2="58" stroke="#713f12" stroke-width="1.5" />
-            </g>
-
-            <!-- 국기게양대 3개 (태극기 + 4괘) -->
-            <g transform="translate(496, 82)">
-              <line x1="0" y1="0" x2="0" y2="108" stroke="#cbd5e1" stroke-width="2.5" />
-              <rect x="2" y="4" width="26" height="17" fill="#ffffff" stroke="#94a3b8" stroke-width="1" />
-              <circle cx="15" cy="12.5" r="4.2" fill="#2563eb" />
-              <path d="M10.8 12.5 A4.2 4.2 0 0 1 19.2 12.5 A2.1 2.1 0 0 1 15 12.5 A2.1 2.1 0 0 0 10.8 12.5 Z" fill="#dc2626" />
-              <g stroke="#0f172a" stroke-width="1.2" stroke-linecap="round">
-                <line x1="5.5" y1="7.5" x2="8.5" y2="6.2" />
-                <line x1="6.3" y1="9.2" x2="9.3" y2="7.9" />
-                <line x1="21.5" y1="6.2" x2="24.5" y2="7.5" />
-                <line x1="20.7" y1="7.9" x2="23.7" y2="9.2" />
-                <line x1="5.5" y1="17.5" x2="8.5" y2="18.8" />
-                <line x1="6.3" y1="15.8" x2="9.3" y2="17.1" />
-                <line x1="21.5" y1="18.8" x2="24.5" y2="17.5" />
-                <line x1="20.7" y1="17.1" x2="23.7" y2="15.8" />
-              </g>
-
-              <line x1="36" y1="0" x2="36" y2="108" stroke="#cbd5e1" stroke-width="2.5" />
-              <rect x="38" y="4" width="24" height="15" fill="#2563eb" />
-              <rect x="44" y="8" width="12" height="7" fill="#93c5fd" />
-
-              <line x1="72" y1="0" x2="72" y2="108" stroke="#cbd5e1" stroke-width="2.5" />
-              <rect x="74" y="4" width="24" height="15" fill="#16a34a" />
-              <circle cx="86" cy="11.5" r="3.5" fill="#bbf7d0" />
-            </g>
-
-            <!-- 교정 나무 -->
-            <g transform="translate(152, 122)">
-              <polygon points="0,0 -22,30 22,30" fill="#14532d" />
-              <polygon points="0,16 -27,48 27,48" fill="#166534" />
-              <polygon points="0,32 -32,64 32,64" fill="#14532d" />
-              <rect x="-6" y="64" width="12" height="12" fill="#451a03" />
-            </g>
-          </g>
-
-          <!-- 파란 울타리 -->
-          <g transform="translate(0, 252)">
-            <rect x="0" y="0" width="800" height="14" fill="#1d4ed8" />
-            <g fill="#cbd5e1">
-              <rect x="10" y="2" width="4" height="10" /><rect x="26" y="2" width="4" height="10" />
-              <rect x="42" y="2" width="4" height="10" /><rect x="58" y="2" width="4" height="10" />
-              <rect x="74" y="2" width="4" height="10" /><rect x="90" y="2" width="4" height="10" />
-              <rect x="106" y="2" width="4" height="10" /><rect x="122" y="2" width="4" height="10" />
-              <rect x="138" y="2" width="4" height="10" /><rect x="154" y="2" width="4" height="10" />
-              <rect x="170" y="2" width="4" height="10" /><rect x="186" y="2" width="4" height="10" />
-              <rect x="202" y="2" width="4" height="10" /><rect x="218" y="2" width="4" height="10" />
-              <rect x="234" y="2" width="4" height="10" /><rect x="250" y="2" width="4" height="10" />
-              <rect x="266" y="2" width="4" height="10" /><rect x="282" y="2" width="4" height="10" />
-              <rect x="498" y="2" width="4" height="10" /><rect x="514" y="2" width="4" height="10" />
-              <rect x="530" y="2" width="4" height="10" /><rect x="546" y="2" width="4" height="10" />
-              <rect x="562" y="2" width="4" height="10" /><rect x="578" y="2" width="4" height="10" />
-              <rect x="594" y="2" width="4" height="10" /><rect x="610" y="2" width="4" height="10" />
-              <rect x="626" y="2" width="4" height="10" /><rect x="642" y="2" width="4" height="10" />
-              <rect x="658" y="2" width="4" height="10" /><rect x="674" y="2" width="4" height="10" />
-              <rect x="690" y="2" width="4" height="10" /><rect x="706" y="2" width="4" height="10" />
-              <rect x="722" y="2" width="4" height="10" /><rect x="738" y="2" width="4" height="10" />
-              <rect x="754" y="2" width="4" height="10" /><rect x="770" y="2" width="4" height="10" />
-            </g>
-            <rect x="302" y="-2" width="184" height="18" fill="#475569" stroke="#1e293b" stroke-width="1.5" />
-            <line x1="302" y1="4" x2="486" y2="4" stroke="#94a3b8" stroke-width="1.5" />
-            <line x1="302" y1="10" x2="486" y2="10" stroke="#94a3b8" stroke-width="1.5" />
-          </g>
-
-          <!-- 빗물 웅덩이가 있는 운동장 트랙 -->
-          <rect x="0" y="266" width="800" height="22" fill="#6b2126" />
-          <line x1="0" y1="273" x2="800" y2="273" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="10 8" opacity="0.6" />
-          <line x1="0" y1="281" x2="800" y2="281" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="10 8" opacity="0.6" />
-          <ellipse cx="350" cy="278" rx="36" ry="4" fill="#38bdf8" opacity="0.35" />
-          <ellipse cx="560" cy="276" rx="28" ry="3.5" fill="#38bdf8" opacity="0.35" />
-          <rect x="0" y="288" width="800" height="32" fill="#164225" />
-
-          <!-- 학생 1 -->
-          <g transform="translate(95, 224)">
-            <rect x="6" y="0" width="18" height="14" fill="#1e293b" />
-            <rect x="6" y="5" width="18" height="12" fill="#fed7aa" />
-            <rect x="10" y="9" width="2.5" height="3" fill="#0f172a" />
-            <rect x="18" y="9" width="2.5" height="3" fill="#0f172a" />
-            <rect x="5" y="17" width="20" height="14" fill="#ef4444" />
-            <rect x="7" y="31" width="7" height="10" fill="#1e3a8a" />
-            <rect x="16" y="31" width="7" height="10" fill="#1e3a8a" />
-          </g>
-          <!-- 학생 2 -->
-          <g transform="translate(165, 224)">
-            <rect x="6" y="0" width="18" height="14" fill="#1e293b" />
-            <rect x="6" y="5" width="18" height="12" fill="#fed7aa" />
-            <rect x="10" y="9" width="2.5" height="3" fill="#0f172a" />
-            <rect x="18" y="9" width="2.5" height="3" fill="#0f172a" />
-            <rect x="5" y="17" width="20" height="14" fill="#22c55e" />
-            <rect x="7" y="31" width="7" height="10" fill="#1e3a8a" />
-            <rect x="16" y="31" width="7" height="10" fill="#1e3a8a" />
-          </g>
-          <!-- 담임선생님 (진한 갈색 긴 생머리, 안경 미착용) -->
-          <g transform="translate(235, 222)">
-            <rect x="5" y="0" width="20" height="26" rx="2" fill="#3b2416" />
-            <rect x="7" y="6" width="16" height="12" fill="#fed7aa" />
-            <rect x="5" y="6" width="3" height="20" fill="#3b2416" />
-            <rect x="22" y="6" width="3" height="20" fill="#3b2416" />
-            <rect x="10" y="10" width="2.5" height="3" fill="#0f172a" />
-            <rect x="18" y="10" width="2.5" height="3" fill="#0f172a" />
-            <rect x="6" y="18" width="18" height="14" fill="#4f46e5" />
-            <rect x="8" y="32" width="6" height="10" fill="#1e293b" />
-            <rect x="16" y="32" width="6" height="10" fill="#1e293b" />
-          </g>
-        </svg>
-      </div>
+    <div class="school-illustration-wrap">
+      <canvas id="school-pixel-canvas" width="760" height="300"></canvas>
     </div>
-
-    <!-- 하단 시작하기 CTA -->
-    <div class="relative z-10 flex flex-col items-center pb-5 px-4">
-      <button onclick="openLoginModal()" class="w-full max-w-md bg-gradient-to-b from-[#3b82f6] to-[#2563eb] hover:from-blue-400 hover:to-blue-600 text-white font-game text-2xl sm:text-3xl py-3.5 sm:py-4 rounded-2xl border-3 border-[#1e3a8a] shadow-[0_6px_0_#1e3a8a,0_14px_24px_rgba(0,0,0,0.5)] active:translate-y-1.5 active:shadow-[0_2px_0_#1e3a8a] transition cursor-pointer">
-        시작하기
-      </button>
-      <p class="text-white text-xs sm:text-sm font-bold mt-2 drop-shadow">
-        아무 키나 눌러도 시작해요
-      </p>
-      <div class="w-full flex justify-end items-end mt-1.5 text-xs">
-        <div class="bg-[#0f172a]/90 border border-slate-600 rounded-xl px-3.5 py-1.5 text-slate-200 font-bold">
-          대교초등학교 3학년 1반 교실 복구 프로젝트
-        </div>
-      </div>
+    <div class="title-bottom-area">
+      <button class="start-cta-btn" id="btn-open-login">시작하기</button>
+      <div class="press-any-hint">시작하기 버튼 또는 아무 키나 눌러 탐험을 시작해요</div>
     </div>
-  </div>
+  </section>
 
-  <!-- ==================== 2. 출석 번호(1~19) 및 본인 확인 모달 ==================== -->
-  <div id="login-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-    <div class="cream-card w-full max-w-md rounded-3xl p-6 relative">
-      <div class="flex items-center justify-between border-b-2 border-amber-900/20 pb-3 mb-4">
-        <div class="flex items-center gap-2">
-          <span class="text-2xl">🏫</span>
-          <h2 class="font-game text-2xl text-slate-900">대교초 3학년 1반 출석 체크</h2>
-        </div>
-        <button onclick="closeLoginModal()" class="text-slate-500 hover:text-slate-800 font-bold text-xl px-2 cursor-pointer">✕</button>
-      </div>
-
-      <!-- 1단계: 출석번호 + 닉네임 -->
-      <div id="login-step-1" class="space-y-4">
-        <p class="text-sm text-slate-700 bg-amber-100/80 border border-amber-300 rounded-xl p-3 font-medium">
-          비오는 밤, 몬스터 호텔의 몬스터들이 3학년 1반 교실 곳곳을 망가뜨렸어요! <b>출석 번호</b>와 <b>닉네임</b>을 입력하고 교실 복구 작전에 참여하세요.
-        </p>
-
-        <div>
-          <label class="block text-sm font-bold text-slate-800 mb-1">1. 3학년 1반 출석 번호 선택 (1번~19번)</label>
-          <select id="student-number" class="w-full bg-white border-3 border-slate-800 rounded-xl px-4 py-3 text-base font-bold text-slate-900 focus:outline-none focus:ring-4 focus:ring-amber-400">
-            <option value="">-- 번호를 선택하세요 --</option>
-          </select>
-        </div>
-
-        <div>
-          <label class="block text-sm font-bold text-slate-800 mb-1">2. 탐험가 닉네임 입력</label>
-          <input id="student-nickname" type="text" maxlength="10" placeholder="예: 수학왕민수, 지수" class="w-full bg-white border-3 border-slate-800 rounded-xl px-4 py-3 text-base font-bold text-slate-900 focus:outline-none focus:ring-4 focus:ring-amber-400" />
-        </div>
-
-        <div>
-          <label class="block text-sm font-bold text-slate-800 mb-1">3. 탐험가 의상 색상 선택</label>
-          <div class="grid grid-cols-4 gap-2" id="avatar-color-picker">
-            <button type="button" data-color="#ef4444" class="color-btn bg-red-500 h-10 rounded-xl border-4 border-slate-900 shadow-sm cursor-pointer"></button>
-            <button type="button" data-color="#3b82f6" class="color-btn bg-blue-500 h-10 rounded-xl border-2 border-slate-400 cursor-pointer"></button>
-            <button type="button" data-color="#22c55e" class="color-btn bg-green-500 h-10 rounded-xl border-2 border-slate-400 cursor-pointer"></button>
-            <button type="button" data-color="#a855f7" class="color-btn bg-purple-500 h-10 rounded-xl border-2 border-slate-400 cursor-pointer"></button>
+  <!-- LOGIN & VERIFICATION MODAL -->
+  <div id="login-modal" class="modal-overlay">
+    <div class="retro-card">
+      <h2 class="card-header-title">🎒 대교초 3학년 1반 탐험대 등록</h2>
+      <div id="step-input-area">
+        <div class="form-grid">
+          <div class="input-group">
+            <label for="student-num">출석 번호 선택 (1~19번)</label>
+            <select id="student-num" class="retro-select"></select>
+          </div>
+          <div class="input-group">
+            <label for="student-nick">탐험가 닉네임</label>
+            <input type="text" id="student-nick" class="retro-input" maxlength="10" placeholder="예: 수학천재민수" />
           </div>
         </div>
-
-        <p id="login-error" class="text-red-600 text-sm font-bold hidden">⚠️ 출석 번호와 닉네임을 모두 입력해 주세요!</p>
-
-        <button onclick="proceedToVerification()" class="w-full bg-amber-400 hover:bg-amber-300 text-slate-900 font-game text-xl py-3.5 rounded-2xl btn-3d cursor-pointer">
-          다음: 본인 확인하기 →
-        </button>
-      </div>
-
-      <!-- 2단계: 본인 확인 -->
-      <div id="login-step-2" class="hidden space-y-4 text-center">
-        <div class="bg-white border-3 border-slate-800 rounded-2xl p-4 shadow-inner">
-          <div id="verify-avatar-preview" class="w-20 h-20 mx-auto mb-2 flex items-center justify-center bg-emerald-100 border-3 border-slate-800 rounded-2xl"></div>
-          <div class="inline-block bg-blue-100 text-blue-800 font-bold text-xs px-3 py-1 rounded-full mb-1">
-            대교초등학교 3학년 1반 학생증 본인 확인
+        <div class="avatar-preview-box">
+          <canvas id="avatar-preview-canvas" width="76" height="84"></canvas>
+          <div>
+            <div style="font-weight:900; font-size:15px;">나만의 탐험가 의상 색상</div>
+            <div class="color-swatches" id="color-swatches">
+              <div class="swatch selected" data-color="#fa5252" style="background:#fa5252;"></div>
+              <div class="swatch" data-color="#228be6" style="background:#228be6;"></div>
+              <div class="swatch" data-color="#40c057" style="background:#40c057;"></div>
+              <div class="swatch" data-color="#7950f2" style="background:#7950f2;"></div>
+              <div class="swatch" data-color="#f59f00" style="background:#f59f00;"></div>
+            </div>
           </div>
-          <h3 id="verify-identity-text" class="font-game text-2xl text-slate-900 mt-1"></h3>
-          <p class="text-sm text-slate-600 mt-2">
-            위 학생 본인이 맞습니까?<br/>
-            <span class="text-xs text-amber-700 font-bold">(확인 후 조작 방법과 개념 튜토리얼이 시작됩니다)</span>
-          </p>
         </div>
-
-        <div class="bg-amber-100 border-2 border-amber-400 rounded-xl p-3 text-left text-xs sm:text-sm text-slate-800">
-          <label class="flex items-center gap-2 cursor-pointer font-bold">
-            <input type="checkbox" id="verify-checkbox" class="w-5 h-5 accent-blue-600 rounded" />
-            <span>네, 저는 대교초 3학년 1반 학생 본인이 맞습니다!</span>
+        <button class="action-btn blue" id="btn-to-verify">다음: 본인 확인하기 ➔</button>
+      </div>
+      <div id="step-verify-area" style="display:none;">
+        <div class="verify-box">
+          <div style="font-weight:900; font-size:16px; color:#d9480f; margin-bottom:6px;">🪪 학생증 본인 확인 절차</div>
+          <div id="verify-statement" style="font-size:15px; font-weight:800; line-height:1.6;"></div>
+          <label style="display:flex; align-items:center; gap:8px; margin-top:12px; font-weight:900; font-size:15px; cursor:pointer;">
+            <input type="checkbox" id="verify-checkbox" style="width:20px; height:20px;" />
+            네, 대교초등학교 3학년 1반 본인이 맞습니다!
           </label>
         </div>
-
-        <p id="verify-error" class="text-red-600 text-sm font-bold hidden">⚠️ 본인 확인 체크박스를 선택해 주세요!</p>
-
-        <div class="flex gap-3">
-          <button onclick="backToLoginStep1()" class="w-1/3 bg-slate-200 hover:bg-slate-300 text-slate-800 font-game text-lg py-3 rounded-2xl btn-3d cursor-pointer">
-            수정하기
-          </button>
-          <button onclick="confirmIdentity()" class="w-2/3 bg-emerald-400 hover:bg-emerald-300 text-slate-900 font-game text-xl py-3 rounded-2xl btn-3d cursor-pointer">
-            본인 확인 완료!
-          </button>
+        <div style="display:flex; gap:10px;">
+          <button class="action-btn" style="background:#e9ecef; flex:0.45;" id="btn-back-input">이전</button>
+          <button class="action-btn" style="flex:1;" id="btn-confirm-verify">본인 확인 완료 & 입장</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== 3. 조작 안내 모달 ==================== -->
-  <div id="ready-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-sm p-4">
-    <div class="cream-card w-full max-w-lg rounded-3xl p-5 sm:p-7 text-center">
-      <h2 id="ready-modal-title" class="font-game text-2xl sm:text-3xl text-slate-900 mb-3"></h2>
-
-      <div id="ready-avatar-box" class="w-24 h-24 mx-auto bg-[#d8f3dc] border-4 border-slate-900 rounded-2xl flex items-center justify-center shadow-md mb-3"></div>
-
-      <p class="text-sm sm:text-base font-bold text-slate-800 mb-3">
-        들이와 무게 문제를 풀어 간식 <span class="text-orange-600">8개</span>를 얻고 파워업해서 망가진 교실을 고쳐 주세요!
-      </p>
-
-      <div class="bg-white border-3 border-slate-800 rounded-2xl p-4 text-left space-y-2 text-xs sm:text-sm text-slate-800 mb-5 shadow-inner">
-        <div class="flex items-start gap-2.5">
-          <span class="font-black text-slate-900 min-w-[66px]">이동</span>
-          <span>왼쪽 아래 조이스틱 또는 방향키(WASD)로 일정한 속도로 천천히 이동해요</span>
-        </div>
-        <div class="flex items-start gap-2.5">
-          <span class="font-black text-slate-900 min-w-[66px]">점프 보너스</span>
-          <span><b>선생님 신발 · 태블릿 충전함 · 교실 앞 TV</b> 근처 숨겨진 사탕으로 점프하면 보너스 문제를 풀 수 있어요!</span>
-        </div>
-        <div class="flex items-start gap-2.5">
-          <span class="font-black text-slate-900 min-w-[66px]">조사/수리</span>
-          <span>몬스터나 망가진 시설 근처에서 노란 <b>[조사/수리]</b> 버튼을 눌러요</span>
-        </div>
-        <div class="flex items-start gap-2.5">
-          <span class="font-black text-slate-900 min-w-[66px]">탐험 순서</span>
-          <span><b>[복도]</b> 개념 튜토리얼 완료 후 뒷문으로 들어가 <b>교실 뒤 ➔ 책상구역 ➔ 교실 앞(TV·칠판)</b> 순서로 이동해요!</span>
-        </div>
+  <!-- BRIEFING MODAL -->
+  <div id="briefing-modal" class="modal-overlay">
+    <div class="retro-card" style="text-align:center;">
+      <h2 class="card-header-title" id="briefing-title">3학년 1반 · 탐험가, 준비됐나요?</h2>
+      <div style="margin: 8px auto; width: 92px; height: 98px; background:#fff; border:3px solid #252b42; border-radius:16px; display:flex; align-items:center; justify-content:center;">
+        <canvas id="briefing-avatar-canvas" width="76" height="84"></canvas>
       </div>
-
-      <button onclick="startGamePlay()" class="w-full max-w-xs mx-auto bg-[#facc15] hover:bg-yellow-300 text-slate-900 font-game text-2xl py-3.5 px-8 rounded-2xl btn-3d cursor-pointer">
-        튜토리얼 & 탐험 시작!
-      </button>
+      <div class="guide-list-box" style="text-align:left;">
+        <div><span class="guide-tag">이동</span> 왼쪽 아래 조이스틱 또는 방향키로 일정한 속도로 이동해요</div>
+        <div><span class="guide-tag">점프</span> 점프 버튼(Space)으로 TV, 태블릿 충전함, 선생님 신발 근처 숨겨진 사탕을 획득해요</div>
+        <div><span class="guide-tag">순서</span> 복도(튜토리얼) ➔ 교실 뒷편 ➔ 책상 구역 ➔ 교실 앞 순서로 이동해요</div>
+      </div>
+      <button class="action-btn" id="btn-start-mission">탐험 시작!</button>
     </div>
   </div>
 
-  <!-- ==================== 4. 메인 게임 화면 ==================== -->
-  <div id="game-screen" class="fixed inset-0 hidden bg-slate-900 overflow-hidden">
-    <canvas id="game-canvas" class="absolute inset-0 w-full h-full block"></canvas>
-
-    <!-- 상단 HUD -->
-    <div class="relative z-20 flex flex-wrap items-center justify-between gap-2 p-2.5 sm:p-3 pointer-events-none">
-      <div class="flex items-center gap-2 pointer-events-auto">
-        <div class="bg-[#FDF8E2] border-3 border-slate-900 rounded-2xl px-3 py-1.5 shadow-md flex items-center gap-3">
-          <div>
-            <div class="text-[10px] font-bold text-slate-500 leading-none">경과 시간</div>
-            <div id="hud-timer" class="font-game text-xl sm:text-2xl text-slate-900 leading-tight">00:00</div>
-          </div>
-          <div class="h-7 w-0.5 bg-slate-300"></div>
-          <div>
-            <div class="flex items-center gap-1 text-xs sm:text-sm font-black text-blue-900">
-              <span>🌧️</span>
-              <span>대교초등학교 3학년 1반 · 밤</span>
-            </div>
-            <div id="hud-sub-location" class="text-[11px] font-bold text-amber-700">1단계 · 3학년 1반 앞 복도 & 신발장</div>
+  <!-- 2. MAIN GAMEPLAY SCREEN -->
+  <section id="game-screen" class="screen">
+    <canvas id="game-canvas"></canvas>
+    <div class="hud-top">
+      <div class="hud-left-cluster">
+        <div class="timer-badge"><div class="lbl">경과 시간</div><div class="val" id="hud-timer">00:00</div></div>
+        <div class="location-badge"><span>📍</span><span id="hud-zone-name">대교초 3-1 · 복도</span></div>
+        <div class="quest-ticker"><span>⭐</span><span id="hud-objective">튜토리얼: 복도에서 들이·무게 개념 확인 문제를 해결하세요!</span></div>
+      </div>
+      <div class="hud-right-cluster">
+        <div class="power-status-box">
+          <span id="power-level-badge" style="font-family:'Jua'; font-size:15px;">⚡ LV.1</span>
+          <div class="snack-slots" id="hud-snack-slots">
+            <div class="snack-slot"></div><div class="snack-slot"></div><div class="snack-slot"></div><div class="snack-slot"></div>
           </div>
         </div>
-      </div>
-
-      <!-- 중앙 퀘스트 안내 배너 -->
-      <div class="hidden md:flex items-center gap-2 bg-slate-900/90 border-2 border-amber-400 rounded-2xl px-4 py-2 text-amber-300 text-sm font-bold shadow-lg pointer-events-auto">
-        <span class="text-lg">⭐</span>
-        <span id="hud-quest-text">튜토리얼: 복도의 미이라 머레이에게 다가가 개념 퀴즈를 풀고 교실 뒷편으로 입장하세요!</span>
-      </div>
-
-      <!-- 우측 상태 창 -->
-      <div class="flex items-center gap-2 pointer-events-auto ml-auto">
-        <div class="bg-[#FDF8E2] border-3 border-slate-900 rounded-2xl px-3 py-1.5 shadow-md flex items-center gap-2.5">
-          <div class="flex items-center gap-1" title="획득 간식">
-            <span class="text-base">🍩</span>
-            <span id="hud-snack-count" class="font-game text-base sm:text-lg text-orange-600">0/8</span>
-          </div>
-          <div class="h-5 w-0.5 bg-slate-300"></div>
-          <div class="flex items-center gap-1" title="숨겨진 사탕 보너스">
-            <span class="text-base">🍬</span>
-            <span id="hud-bonus-count" class="font-game text-base sm:text-lg text-pink-600">0/3</span>
-          </div>
-          <div class="h-5 w-0.5 bg-slate-300"></div>
-          <div class="flex items-center gap-1" title="교실 수리 파워업 레벨">
-            <span class="text-base">⚡</span>
-            <span id="hud-power" class="font-game text-base sm:text-lg text-purple-700">Lv.1</span>
-          </div>
-        </div>
-
-        <button onclick="toggleSound()" class="bg-blue-600 hover:bg-blue-500 text-white p-2.5 rounded-xl border-2 border-slate-900 shadow font-bold text-sm cursor-pointer">
-          <span id="hud-sound-icon">🔊</span>
-        </button>
-        <button onclick="openFormulaHelp()" class="bg-amber-400 hover:bg-amber-300 text-slate-900 px-3 py-2 rounded-xl border-2 border-slate-900 shadow font-game text-xs sm:text-sm cursor-pointer">
-          📘 공식노트
-        </button>
+        <button class="util-btn" id="btn-game-sound">🔊</button>
       </div>
     </div>
 
-    <!-- 모바일 퀘스트 안내 -->
-    <div class="relative z-20 md:hidden px-2.5 pointer-events-none">
-      <div class="bg-slate-900/90 border border-amber-400 rounded-xl px-3 py-1.5 text-amber-300 text-xs font-bold flex items-center gap-1.5 shadow">
-        <span>⭐</span>
-        <span id="hud-quest-text-mobile" class="truncate">튜토리얼: 복도 미이라 머레이에게 다가가 조사하세요!</span>
+    <aside class="quest-sidebar">
+      <div class="sidebar-title"><span>순서도 (길 안내)</span><span style="font-size:11px; color:#f08c00;">★ 클릭</span></div>
+      <div class="quest-step-list">
+        <button class="q-step-btn active" data-zone="0"><span>① 복도 (튜토리얼)</span><span>⭐</span></button>
+        <button class="q-step-btn" data-zone="1"><span>② 교실 뒷편</span><span>🔒</span></button>
+        <button class="q-step-btn" data-zone="2"><span>③ 책상 구역</span><span>🔒</span></button>
+        <button class="q-step-btn" data-zone="3"><span>④ 교실 앞 (TV·칠판)</span><span>🔒</span></button>
       </div>
-    </div>
-
-    <!-- 좌측 순서도 패널 -->
-    <div class="absolute left-2.5 top-24 sm:top-20 z-20 w-44 sm:w-52 bg-[#FDF8E2]/95 border-3 border-slate-900 rounded-2xl p-2.5 shadow-xl pointer-events-auto">
-      <div class="flex items-center justify-between border-b-2 border-slate-300 pb-1.5 mb-2">
-        <span class="font-game text-sm sm:text-base text-slate-900">순서도 (교실 복구)</span>
-        <span class="text-[10px] font-bold text-slate-500">클릭 이동</span>
+      <div style="margin-top:8px; font-size:11px; font-weight:800; color:#e8590c; background:#fff4e6; padding:5px 7px; border-radius:8px;">
+        🍬 숨겨진 보너스 사탕: <span id="bonus-count-lbl">0/3</span>
       </div>
-      <div id="flowchart-list" class="space-y-1.5 text-xs font-bold max-h-[44vh] overflow-y-auto pr-0.5"></div>
-    </div>
+    </aside>
 
-    <!-- 우측 미니맵 & 간식가방 패널 -->
-    <div class="absolute right-2.5 top-24 sm:top-20 z-20 flex flex-col items-end gap-2 pointer-events-auto">
-      <button onclick="toggleRightPanel()" class="bg-[#FDF8E2] border-3 border-slate-900 rounded-xl px-3 py-1.5 font-game text-xs sm:text-sm text-slate-900 shadow-md flex items-center gap-1.5 cursor-pointer">
-        <span>🗺️ 구역 & 간식가방</span>
-        <span id="right-panel-toggle-icon">▾</span>
-      </button>
-
-      <div id="right-panel-body" class="w-48 sm:w-60 bg-[#FDF8E2]/95 border-3 border-slate-900 rounded-2xl p-2.5 shadow-xl space-y-2.5">
-        <div>
-          <div class="flex items-center justify-between text-xs font-black text-slate-800 mb-1">
-            <span>🏫 3학년 1반 구역 선택</span>
-            <span id="minimap-zone-badge" class="text-[10px] bg-blue-600 text-white px-1.5 py-0.5 rounded">복도</span>
-          </div>
-          <div class="grid grid-cols-2 gap-1 bg-slate-800 p-1.5 rounded-xl border-2 border-slate-900" id="minimap-zones"></div>
+    <aside class="right-panel">
+      <div class="minimap-card">
+        <div style="font-family:'Jua'; font-size:13px; margin-bottom:4px; display:flex; justify-content:space-between;">
+          <span>구역 미니맵</span><span id="minimap-zone-tag" style="color:#364fc7;">1/4</span>
         </div>
-
-        <div class="border-t-2 border-slate-300 pt-2">
-          <div class="flex items-center justify-between mb-1">
-            <span class="font-game text-xs sm:text-sm text-slate-900">🍩 획득 간식 (<span id="inv-count">0</span>/8)</span>
-            <button id="btn-eat-all-snacks" onclick="eatAllSnacks()" class="bg-orange-500 hover:bg-orange-400 disabled:bg-slate-300 disabled:text-slate-500 text-white font-game text-xs px-2.5 py-1 rounded-lg border-2 border-slate-900 transition cursor-pointer">
-              간식 먹고 파워업!
-            </button>
-          </div>
-          <div id="snack-grid" class="grid grid-cols-4 gap-1.5"></div>
-          <p class="text-[10px] text-slate-600 mt-1.5 leading-tight">
-            * 간식을 먹고 파워업해야 망가진 교실 시설을 수리할 수 있어요!
-          </p>
+        <canvas id="minimap-canvas" width="150" height="90"></canvas>
+      </div>
+      <div class="bag-card">
+        <div style="font-family:'Jua'; font-size:13px; display:flex; justify-content:space-between;">
+          <span>간식 가방</span><span id="bag-count-lbl" style="color:#e67700;">0/4</span>
         </div>
+        <div class="snack-bag-grid">
+          <div class="snack-item-chip" id="snack-chip-0">🍪 쿠키</div>
+          <div class="snack-item-chip" id="snack-chip-1">🧃 주스</div>
+          <div class="snack-item-chip" id="snack-chip-2">🍩 도넛</div>
+          <div class="snack-item-chip" id="snack-chip-3">🍰 왕케이크</div>
+        </div>
+        <button class="eat-all-btn" id="btn-eat-snacks">🔥 간식 먹고 파워업!</button>
+      </div>
+    </aside>
+
+    <div class="controls-layer">
+      <div class="joystick-zone" id="joystick-zone"><div class="joystick-knob" id="joystick-knob"></div></div>
+      <div class="action-buttons-cluster">
+        <button class="circle-ctrl-btn btn-jump" id="btn-jump">점프<span style="font-size:11px;">(사탕획득)</span></button>
+        <button class="circle-ctrl-btn btn-interact" id="btn-interact">조사<span style="font-size:11px;">(Space/E)</span></button>
       </div>
     </div>
+  </section>
 
-    <!-- 하단 가상 조이스틱 & 조작 버튼 -->
-    <div class="absolute inset-x-0 bottom-3 sm:bottom-5 z-30 px-4 sm:px-6 flex items-end justify-between pointer-events-none">
-      <div id="joystick-zone" style="touch-action: none;" class="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-slate-900/60 border-4 border-white/75 relative flex items-center justify-center pointer-events-auto shadow-xl shrink-0">
-        <div id="joystick-knob" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white border-3 border-slate-900 shadow-md pointer-events-none"></div>
+  <!-- MATH QUIZ MODAL -->
+  <div id="quiz-modal" class="modal-overlay">
+    <div class="retro-card">
+      <div class="quiz-badge-row">
+        <span class="quiz-category-pill" id="quiz-cat-badge">튜토리얼</span>
+        <span class="quiz-reward-pill" id="quiz-reward-badge">🎁 보상</span>
       </div>
-
-      <div class="hidden sm:flex bg-slate-900/80 text-white border border-slate-600 rounded-full px-4 py-1.5 text-xs font-medium mb-2">
-        💡 복도 뒷문 ➔ 교실 뒤 ➔ 책상구역 ➔ 교실 앞(TV·칠판) 순서로 이동하며 숨은 사탕(🍬)도 찾아보세요!
+      <div class="quiz-story-bubble">
+        <span style="font-size:24px;" id="quiz-monster-emoji">🐺</span>
+        <span id="quiz-monster-line">대사</span>
       </div>
-
-      <div class="flex items-center gap-3 pointer-events-auto">
-        <button id="btn-interact" onclick="triggerInteract()" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-amber-400 hover:bg-amber-300 border-4 border-slate-900 shadow-[0_5px_0_#0f172a] active:translate-y-1 flex flex-col items-center justify-center font-game text-slate-900 cursor-pointer">
-          <span class="text-xl sm:text-2xl leading-none">🛠️</span>
-          <span class="text-xs sm:text-sm mt-0.5">조사/수리</span>
-        </button>
-        <button id="btn-jump" onclick="triggerJump()" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-sky-400 hover:bg-sky-300 border-4 border-slate-900 shadow-[0_5px_0_#0f172a] active:translate-y-1 flex flex-col items-center justify-center font-game text-slate-900 cursor-pointer">
-          <span class="text-xl sm:text-2xl leading-none">⬆️</span>
-          <span class="text-xs sm:text-sm mt-0.5">점프</span>
-        </button>
+      <div class="quiz-question-box">
+        <div class="quiz-q-text" id="quiz-question-text">문제 내용</div>
+        <div class="quiz-visual-box" id="quiz-visual-box"></div>
       </div>
+      <div id="quiz-answer-area"></div>
+      <div class="quiz-feedback" id="quiz-feedback"></div>
     </div>
   </div>
 
-  <!-- ==================== 5. 수학 문제 & 수리 모달 ==================== -->
-  <div id="quiz-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-4">
-    <div id="quiz-card" class="cream-card w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-3xl p-4 sm:p-6 relative">
-      <div class="flex items-center justify-between gap-3 bg-slate-900 text-white rounded-2xl p-3 sm:p-4 mb-4 border-2 border-amber-400">
-        <div class="flex items-center gap-3">
-          <div id="quiz-monster-avatar" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-indigo-900 border-2 border-amber-300 flex items-center justify-center text-3xl sm:text-4xl shrink-0"></div>
-          <div>
-            <div class="flex items-center gap-2">
-              <span id="quiz-badge" class="bg-amber-400 text-slate-900 font-black text-[11px] px-2 py-0.5 rounded-full"></span>
-              <span id="quiz-zone-label" class="text-xs text-amber-200 font-bold"></span>
-            </div>
-            <h3 id="quiz-monster-name" class="font-game text-lg sm:text-xl text-white mt-0.5"></h3>
-            <p id="quiz-monster-quote" class="text-xs text-slate-300"></p>
-          </div>
+  <!-- 3. ENDING & SHARED LEADERBOARD SCREEN -->
+  <section id="ending-screen" class="screen">
+    <div class="ending-card">
+      <div style="text-align:center;">
+        <div class="event-pill" style="display:inline-block;">🎉 3학년 1반 교실 복구 완료! 🎉</div>
+        <h2 class="card-header-title" style="font-size:28px; margin-top:4px;">책상 위 선물 속 간식을 받았습니다!</h2>
+        <div style="margin:8px auto; width:84px; height:92px; background:#fff; border:3px solid #252b42; border-radius:16px; display:flex; align-items:center; justify-content:center;">
+          <canvas id="ending-teacher-canvas" width="76" height="84"></canvas>
         </div>
-        <button onclick="closeQuizModal()" class="text-slate-400 hover:text-white font-bold text-xl px-2 self-start cursor-pointer">✕</button>
+        <p id="ending-story-msg" style="font-size:15px; font-weight:700; color:#495057; line-height:1.6;"></p>
       </div>
 
-      <div class="bg-white border-3 border-slate-800 rounded-2xl p-4 sm:p-5 mb-4 shadow-inner">
-        <div class="flex items-center justify-between mb-2">
-          <span id="quiz-unit-tag" class="bg-blue-100 text-blue-900 font-black text-xs px-2.5 py-1 rounded-lg">초등 3학년 수학 · 들이와 무게</span>
-          <span id="quiz-reward-preview" class="text-xs font-bold text-orange-600"></span>
-        </div>
-
-        <p id="quiz-question-text" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed mb-3"></p>
-
-        <div id="quiz-visual-box" class="my-3 flex justify-center"></div>
-
-        <div id="quiz-options-container" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-4"></div>
+      <div class="score-summary-grid">
+        <div class="score-box"><div class="s-lbl">문제 해결 정확도</div><div class="s-val" id="end-accuracy">100%</div></div>
+        <div class="score-box"><div class="s-lbl">총 해결 시간</div><div class="s-val" id="end-time">00:00</div></div>
+        <div class="score-box" style="background:#fff9db; border-color:#f59f00;"><div class="s-lbl">종합 랭킹 점수</div><div class="s-val" id="end-total-score" style="color:#d9480f;">0점</div></div>
       </div>
 
-      <div id="quiz-feedback" class="hidden rounded-2xl p-3.5 text-sm font-bold border-2 mb-2"></div>
-    </div>
-  </div>
-
-  <!-- ==================== 6. 공식 노트 모달 ==================== -->
-  <div id="formula-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-    <div class="cream-card w-full max-w-lg rounded-3xl p-6">
-      <div class="flex items-center justify-between border-b-2 border-slate-300 pb-3 mb-4">
-        <h3 class="font-game text-2xl text-slate-900">📘 들이와 무게 & 보너스 핵심 노트</h3>
-        <button onclick="closeFormulaHelp()" class="text-slate-600 hover:text-slate-900 font-bold text-xl cursor-pointer">✕</button>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px; gap:8px; flex-wrap:wrap;">
+        <h3 style="font-family:'Jua'; font-size:20px; color:#1e2235;">🏆 대교초 3학년 1반 통합 랭킹</h3>
+        <button class="util-btn" id="btn-refresh-rank" style="background:#3b5bdb; border-color:#252b42;">🔄 전체 랭킹 새로고침</button>
       </div>
-      <div class="space-y-3 text-sm text-slate-800">
-        <div class="bg-sky-100 border-2 border-sky-400 rounded-2xl p-3">
-          <div class="font-game text-base text-sky-900 mb-1">💧 1. 들이의 단위 (L, mL)</div>
-          <p class="font-medium">• <b>1 L = 1000 mL</b> (예: 7 L 40 mL = 7040 mL)</p>
-        </div>
-        <div class="bg-amber-100 border-2 border-amber-400 rounded-2xl p-3">
-          <div class="font-game text-base text-amber-900 mb-1">⚖️ 2. 무게의 단위 (kg, g, t)</div>
-          <p class="font-medium">• <b>1 kg = 1000 g</b>, <b>1 t = 1000 kg</b> (자동차는 1 t보다 무거워요)</p>
-        </div>
-        <div class="bg-pink-100 border-2 border-pink-400 rounded-2xl p-3">
-          <div class="font-game text-base text-pink-900 mb-1">🍬 3. 숨겨진 사탕 보너스 힌트</div>
-          <p class="font-medium leading-relaxed">
-            • <b>진분수</b>: 분자가 분모보다 작은 분수 (예: <span class="frac"><span class="frac-num">3</span><span class="frac-den">5</span></span>)<br/>
-            • <b>가분수</b>: 분자가 분모와 같거나 큰 분수 (예: <span class="frac"><span class="frac-num">7</span><span class="frac-den">4</span></span>)<br/>
-            • <b>대분수</b>: 자연수와 진분수로 이루어진 분수 (예: <span class="mixed-frac"><span class="mixed-whole">1</span><span class="frac"><span class="frac-num">2</span><span class="frac-den">3</span></span></span>)
-          </p>
-        </div>
-      </div>
-      <button onclick="closeFormulaHelp()" class="w-full mt-5 bg-amber-400 hover:bg-amber-300 text-slate-900 font-game text-xl py-3 rounded-2xl btn-3d cursor-pointer">
-        확인했어요!
-      </button>
-    </div>
-  </div>
+      <div id="sync-status-msg" style="font-size:12px; font-weight:700; color:#495057; margin-top:4px;"></div>
 
-  <!-- ==================== 7. 엔딩 크레딧 & 실제 플레이어 랭킹 화면 ==================== -->
-  <div id="victory-screen" class="fixed inset-0 z-50 hidden items-center justify-center bg-gradient-to-b from-indigo-950 via-purple-950 to-slate-900 p-3 sm:p-5 overflow-y-auto">
-    <div class="cream-card w-full max-w-3xl my-auto rounded-3xl p-5 sm:p-7 text-center relative">
-      <div class="inline-block bg-amber-400 text-slate-900 font-game text-sm sm:text-base px-4 py-1 rounded-full border-2 border-slate-900 mb-2">
-        🎊 대교초등학교 3학년 1반 교실 복구 완료! 🎊
-      </div>
-      <h2 class="font-game text-2xl sm:text-4xl text-slate-900 mb-2">
-        엔딩 크레딧: 우리 반 교실이 반짝반짝 돌아왔어요!
-      </h2>
-
-      <!-- 담임선생님 (진한 갈색 긴 생머리, 안경 미착용) + 내 책상 위 선물 -->
-      <div class="bg-gradient-to-r from-amber-100 via-yellow-50 to-emerald-100 border-3 border-slate-800 rounded-2xl p-4 mb-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div class="flex items-center gap-3 text-left">
-          <div class="w-20 h-20 rounded-2xl bg-white border-3 border-slate-800 p-1 shrink-0 flex items-center justify-center shadow">
-            <svg viewBox="0 0 40 40" class="w-full h-full pixelated">
-              <rect x="9" y="4" width="22" height="28" rx="3" fill="#3b2416" />
-              <rect x="12" y="8" width="16" height="13" fill="#fed7aa" />
-              <rect x="11" y="5" width="18" height="4" fill="#2b180d" />
-              <rect x="10" y="8" width="3" height="23" fill="#3b2416" />
-              <rect x="27" y="8" width="3" height="23" fill="#3b2416" />
-              <rect x="15" y="13" width="2" height="3" fill="#1e293b" />
-              <rect x="23" y="13" width="2" height="3" fill="#1e293b" />
-              <rect x="18" y="18" width="4" height="2" fill="#e11d48" />
-              <rect x="11" y="21" width="18" height="14" fill="#4f46e5" />
-              <rect x="17" y="21" width="6" height="5" fill="#ffffff" />
-            </svg>
-          </div>
-          <div>
-            <div class="font-game text-lg text-indigo-950">대교초 3학년 1반 담임선생님</div>
-            <p id="teacher-praise" class="text-xs sm:text-sm font-bold text-slate-700 leading-snug mt-0.5"></p>
-          </div>
-        </div>
-
-        <div class="bg-white border-3 border-amber-500 rounded-2xl p-3 text-center shrink-0 shadow-sm">
-          <div class="text-3xl mb-1">🎁 ➔ 🍪🧃🍰</div>
-          <div id="desk-gift-label" class="font-game text-sm text-amber-800">내 책상 위 특별 간식 선물 도착!</div>
-        </div>
-      </div>
-
-      <!-- 엔딩 크레딧 롤 -->
-      <div class="bg-slate-900 text-amber-200 rounded-2xl p-3 mb-4 border-2 border-slate-700 text-xs sm:text-sm leading-relaxed">
-        <div class="font-game text-base text-yellow-300 mb-1">🎬 ENDING CREDITS · 대교초등학교 3학년 1반</div>
-        <div id="credits-hero-line" class="text-white font-bold"></div>
-        <div class="text-slate-300 mt-0.5">
-          복구 완료 시설: 3-1 신발장 · 햇살 복도 · 교실 뒤 게시판 · 친구들 책상 · 교실 앞 칠판 & TV
-        </div>
-      </div>
-
-      <!-- 결과 요약 카드 -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-4">
-        <div class="bg-white border-3 border-slate-800 rounded-2xl p-2.5">
-          <div class="text-xs font-bold text-slate-500">탐험가</div>
-          <div id="res-player" class="font-game text-base sm:text-lg text-slate-900 truncate"></div>
-        </div>
-        <div class="bg-white border-3 border-slate-800 rounded-2xl p-2.5">
-          <div class="text-xs font-bold text-slate-500">정확도</div>
-          <div id="res-accuracy" class="font-game text-xl sm:text-2xl text-emerald-600"></div>
-        </div>
-        <div class="bg-white border-3 border-slate-800 rounded-2xl p-2.5">
-          <div class="text-xs font-bold text-slate-500">해결 속도</div>
-          <div id="res-time" class="font-game text-xl sm:text-2xl text-blue-600"></div>
-        </div>
-        <div class="bg-amber-300 border-3 border-slate-900 rounded-2xl p-2.5">
-          <div class="text-xs font-bold text-slate-800">종합 점수</div>
-          <div id="res-score" class="font-game text-xl sm:text-2xl text-red-700"></div>
-        </div>
-      </div>
-
-      <!-- 랭킹 / 오답 복습 탭 -->
-      <div class="flex gap-2 mb-3">
-        <button id="tab-ranking" onclick="switchEndTab('ranking')" class="flex-1 bg-slate-900 text-amber-300 font-game text-base sm:text-lg py-2 rounded-xl border-2 border-slate-900 cursor-pointer">
-          🏆 실제 플레이어 랭킹 기록
-        </button>
-        <button id="tab-review" onclick="switchEndTab('review')" class="flex-1 bg-white text-slate-700 font-game text-base sm:text-lg py-2 rounded-xl border-2 border-slate-800 cursor-pointer">
-          📝 오답 복습 노트 (<span id="wrong-count-badge">0</span>)
-        </button>
-      </div>
-
-      <div id="panel-ranking" class="bg-white border-3 border-slate-800 rounded-2xl p-3 max-h-48 overflow-y-auto text-left mb-4">
-        <table class="w-full text-xs sm:text-sm">
+      <div class="ranking-table-wrap">
+        <table class="rank-table">
           <thead>
-            <tr class="border-b-2 border-slate-300 text-slate-600">
-              <th class="py-1.5 px-2">순위</th>
-              <th class="py-1.5 px-2">번호 · 닉네임</th>
-              <th class="py-1.5 px-2 text-center">정확도</th>
-              <th class="py-1.5 px-2 text-center">해결시간</th>
-              <th class="py-1.5 px-2 text-center">보너스</th>
-              <th class="py-1.5 px-2 text-right">종합점수</th>
+            <tr>
+              <th>순위</th>
+              <th>번호 · 닉네임</th>
+              <th>정확도</th>
+              <th>해결 속도</th>
+              <th>종합 점수</th>
             </tr>
           </thead>
-          <tbody id="ranking-tbody" class="divide-y divide-slate-200 font-bold"></tbody>
+          <tbody id="ranking-tbody"></tbody>
         </table>
       </div>
 
-      <div id="panel-review" class="hidden bg-white border-3 border-slate-800 rounded-2xl p-4 max-h-48 overflow-y-auto text-left mb-4 space-y-2.5"></div>
+      <div id="wrong-review-box" style="display:none; background:#fff5f5; border:2px solid #ffa8a8; border-radius:14px; padding:12px; margin-bottom:14px;">
+        <div style="font-weight:900; color:#c92a2a; margin-bottom:6px;">📝 다시 확인해 볼 문제 노트</div>
+        <ul id="wrong-review-list" style="padding-left:18px; font-size:13px; font-weight:700; color:#343a40; line-height:1.6;"></ul>
+      </div>
 
-      <button onclick="restartWholeGame()" class="bg-blue-600 hover:bg-blue-500 text-white font-game text-xl py-3 px-8 rounded-2xl btn-3d cursor-pointer">
-        🔄 다시 도전하기
-      </button>
+      <button class="action-btn blue" id="btn-replay">다시 도전하기</button>
     </div>
-  </div>
-
-  <!-- 알림 토스트 배너 -->
-  <div id="toast-box" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900/95 text-amber-300 border-2 border-amber-400 px-5 py-2.5 rounded-full font-game text-sm sm:text-base shadow-2xl pointer-events-none text-center"></div>
+  </section>
 
   <script>
-    /* ============================================================================
-       1. 효과음(Web Audio API) & 세로 분수 포맷터
-       ============================================================================ */
-    function formatMathHTML(text) {
-      if (!text) return '';
-      return String(text)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/\n/g, '<br/>')
-        .replace(/(\d+)과\s*(\d+)\/(\d+)/g, (_, w, n, d) =>
-          `<span class="mixed-frac"><span class="mixed-whole">${w}</span><span class="frac"><span class="frac-num">${n}</span><span class="frac-den">${d}</span></span></span>`
-        )
-        .replace(/(\d+)\/(\d+)/g, (_, n, d) =>
-          `<span class="frac"><span class="frac-num">${n}</span><span class="frac-den">${d}</span></span>`
-        );
-    }
+    /* Firebase Realtime Database 주소 연동 */
+    const FIREBASE_DB_URL = "https://dges31-default-rtdb.asia-southeast1.firebasedatabase.app/";
 
+    /* 1. SOUND FX */
     const SoundFX = {
-      enabled: true,
-      ctx: null,
+      enabled: true, ctx: null,
       init() {
         if (!this.ctx) {
-          const AudioContext = window.AudioContext || window.webkitAudioContext;
-          if (AudioContext) this.ctx = new AudioContext();
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
         }
         if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
       },
-      playTone(freq, type, duration, delay = 0, vol = 0.14) {
+      playTone(freq, type = 'sine', duration = 0.14, gainVal = 0.14, delay = 0) {
         if (!this.enabled) return;
-        try {
-          this.init();
-          if (!this.ctx) return;
-          const osc = this.ctx.createOscillator();
-          const gain = this.ctx.createGain();
-          osc.type = type;
-          osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
-          gain.gain.setValueAtTime(vol, this.ctx.currentTime + delay);
-          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + delay + duration);
-          osc.connect(gain);
-          gain.connect(this.ctx.destination);
-          osc.start(this.ctx.currentTime + delay);
-          osc.stop(this.ctx.currentTime + delay + duration);
-        } catch (e) {}
+        this.init();
+        if (!this.ctx) return;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
+        gain.gain.setValueAtTime(gainVal, this.ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + delay + duration);
+        osc.connect(gain); gain.connect(this.ctx.destination);
+        osc.start(this.ctx.currentTime + delay);
+        osc.stop(this.ctx.currentTime + delay + duration);
       },
-      click() { this.playTone(580, 'sine', 0.08, 0, 0.12); },
-      jump() {
-        this.playTone(320, 'square', 0.1, 0, 0.08);
-        this.playTone(520, 'square', 0.14, 0.06, 0.08);
-      },
-      correct() {
-        this.playTone(523.25, 'triangle', 0.14, 0, 0.18);
-        this.playTone(659.25, 'triangle', 0.14, 0.1, 0.18);
-        this.playTone(783.99, 'triangle', 0.25, 0.2, 0.2);
-      },
-      wrong() {
-        this.playTone(220, 'sawtooth', 0.18, 0, 0.12);
-        this.playTone(175, 'sawtooth', 0.25, 0.15, 0.12);
-      },
-      powerUp() {
-        [440, 554, 659, 880, 1108].forEach((n, idx) => this.playTone(n, 'sine', 0.15, idx * 0.06, 0.16));
-      },
-      victory() {
-        [
-          { f: 523.25, d: 0.15, t: 0 },
-          { f: 523.25, d: 0.15, t: 0.16 },
-          { f: 523.25, d: 0.15, t: 0.32 },
-          { f: 659.25, d: 0.35, t: 0.48 },
-          { f: 587.33, d: 0.2,  t: 0.86 },
-          { f: 659.25, d: 0.2,  t: 1.08 },
-          { f: 783.99, d: 0.55, t: 1.30 }
-        ].forEach(n => this.playTone(n.f, 'triangle', n.d, n.t, 0.2));
-      }
+      click() { this.playTone(540, 'triangle', 0.08, 0.12); },
+      jump() { this.playTone(320, 'square', 0.1, 0.08, 0); this.playTone(520, 'square', 0.14, 0.08, 0.07); },
+      correct() { this.playTone(523.25, 'triangle', 0.14, 0.16, 0); this.playTone(659.25, 'triangle', 0.14, 0.16, 0.1); this.playTone(783.99, 'triangle', 0.24, 0.18, 0.2); },
+      wrong() { this.playTone(220, 'sawtooth', 0.18, 0.12, 0); this.playTone(175, 'sawtooth', 0.25, 0.12, 0.15); },
+      powerUp() { [440, 554, 659, 880, 1108].forEach((f, idx) => this.playTone(f, 'square', 0.15, 0.1, idx * 0.07)); }
     };
 
-    function toggleSound() {
-      SoundFX.enabled = !SoundFX.enabled;
-      if (SoundFX.enabled) SoundFX.click();
-      document.getElementById('sound-icon-title').textContent = SoundFX.enabled ? '🔊' : '🔇';
-      document.getElementById('sound-text-title').textContent = SoundFX.enabled ? '소리 켜짐' : '소리 꺼짐';
-      document.getElementById('hud-sound-icon').textContent = SoundFX.enabled ? '🔊' : '🔇';
-    }
-
-    function toggleFullscreen() {
-      SoundFX.click();
-      if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen().catch(() => {});
+    /* 2. PIXEL CHARACTER & SCHOOL ARTWORK */
+    function drawPixelCharacter(ctx, x, y, scale, shirtColor, isPowered = false, isTeacher = false) {
+      ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale);
+      if (isPowered) {
+        ctx.fillStyle = 'rgba(255, 212, 59, 0.35)';
+        ctx.beginPath(); ctx.arc(0, -18, 22, 0, Math.PI * 2); ctx.fill();
+      }
+      if (isTeacher) {
+        ctx.fillStyle = '#3b2416'; ctx.fillRect(-13, -34, 26, 30);
+        ctx.fillStyle = '#2b180d'; ctx.fillRect(-12, -35, 24, 5);
       } else {
-        document.exitFullscreen().catch(() => {});
+        ctx.fillStyle = '#2b1e16'; ctx.fillRect(-11, -36, 22, 10);
       }
+      ctx.fillStyle = '#ffd8b8'; ctx.fillRect(-9, -28, 18, 14);
+      if (isTeacher) {
+        ctx.fillStyle = '#3b2416'; ctx.fillRect(-10, -32, 20, 5); ctx.fillRect(-12, -28, 4, 24); ctx.fillRect(8, -28, 4, 24);
+      }
+      ctx.fillStyle = '#1e2235'; ctx.fillRect(-6, -23, 3, 3); ctx.fillRect(3, -23, 3, 3);
+      ctx.fillStyle = '#e8590c'; ctx.fillRect(-2, -18, 4, 2);
+      ctx.fillStyle = isTeacher ? '#4c6ef5' : shirtColor; ctx.fillRect(-10, -14, 20, 13);
+      ctx.fillStyle = '#ffd8b8'; ctx.fillRect(-13, -13, 3, 10); ctx.fillRect(10, -13, 3, 10);
+      ctx.fillStyle = isTeacher ? '#343a40' : '#2b324b'; ctx.fillRect(-9, -1, 7, 7); ctx.fillRect(2, -1, 7, 7);
+      ctx.fillStyle = '#111'; ctx.fillRect(-10, 6, 8, 3); ctx.fillRect(2, 6, 8, 3);
+      ctx.restore();
     }
 
-    /* ============================================================================
-       2. 타이틀 화면 비오는 밤 빗방울 & 물결 애니메이션
-       ============================================================================ */
-    (function initRainyNightCanvas() {
-      const canvas = document.getElementById('title-bg-canvas');
-      const ctx = canvas.getContext('2d');
-      let raindrops = [];
-      let splashes = [];
-
-      function resize() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
+    function drawPixelMonster(ctx, x, y, type, scale = 1.2) {
+      ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale);
+      if (type === 'wayne') {
+        ctx.fillStyle = '#6c584c'; ctx.fillRect(-12, -34, 24, 20);
+        ctx.fillStyle = '#495057'; ctx.fillRect(-14, -37, 28, 4); ctx.fillRect(-9, -43, 18, 6);
+        ctx.fillStyle = '#ffd43b'; ctx.fillRect(-7, -27, 4, 3); ctx.fillRect(3, -27, 4, 3);
+        ctx.fillStyle = '#339af0'; ctx.fillRect(-12, -14, 24, 15);
+      } else if (type === 'murray') {
+        ctx.fillStyle = '#e9d8a6'; ctx.fillRect(-15, -38, 30, 38);
+        ctx.fillStyle = '#1e2235'; ctx.fillRect(-11, -31, 22, 9);
+        ctx.fillStyle = '#8ce99a'; ctx.fillRect(-7, -29, 4, 4); ctx.fillRect(3, -29, 4, 4);
+      } else if (type === 'frank') {
+        ctx.fillStyle = '#74c0fc'; ctx.fillRect(-14, -40, 28, 24);
+        ctx.fillStyle = '#212529'; ctx.fillRect(-14, -44, 28, 6);
+        ctx.fillStyle = '#1e2235'; ctx.fillRect(-8, -31, 4, 4); ctx.fillRect(4, -31, 4, 4);
+        ctx.fillStyle = '#2b2d42'; ctx.fillRect(-16, -16, 32, 18);
+      } else if (type === 'dracula') {
+        ctx.fillStyle = '#7048e8'; ctx.beginPath(); ctx.moveTo(-22, -34); ctx.lineTo(22, -34); ctx.lineTo(16, 4); ctx.lineTo(-16, 4); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#1a1b26'; ctx.fillRect(-11, -38, 22, 10);
+        ctx.fillStyle = '#fff5f5'; ctx.fillRect(-9, -30, 18, 15);
+        ctx.fillStyle = '#1a1b26'; ctx.fillRect(-6, -25, 3, 3); ctx.fillRect(3, -25, 3, 3);
+        ctx.fillStyle = '#1a1b26'; ctx.fillRect(-11, -15, 22, 18);
       }
-      window.addEventListener('resize', resize);
-      resize();
+      ctx.restore();
+    }
 
-      for (let i = 0; i < 115; i++) {
-        raindrops.push({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
-          len: Math.random() * 14 + 10,
-          speedY: Math.random() * 5 + 7,
-          speedX: -1.4,
-          alpha: Math.random() * 0.45 + 0.2
-        });
+    function renderTitleArtwork() {
+      const bg = document.getElementById('title-bg-canvas');
+      const bctx = bg.getContext('2d');
+      bg.width = window.innerWidth; bg.height = window.innerHeight;
+      bctx.fillStyle = '#fff3bf'; bctx.beginPath(); bctx.arc(85, 95, 38, 0, Math.PI * 2); bctx.fill();
+      bctx.fillStyle = '#16204c'; bctx.beginPath(); bctx.arc(102, 86, 34, 0, Math.PI * 2); bctx.fill();
+      bctx.strokeStyle = 'rgba(165, 216, 255, 0.35)'; bctx.lineWidth = 2;
+      for (let i = 0; i < 65; i++) {
+        const rx = (i * 193) % bg.width; const ry = (i * 131) % bg.height;
+        bctx.beginPath(); bctx.moveTo(rx, ry); bctx.lineTo(rx - 6, ry + 18); bctx.stroke();
       }
 
-      function animateRain() {
-        if (!document.getElementById('title-screen').classList.contains('hidden')) {
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const sc = document.getElementById('school-pixel-canvas');
+      const ctx = sc.getContext('2d');
+      ctx.clearRect(0, 0, sc.width, sc.height);
+      ctx.fillStyle = '#2b8a3e'; ctx.fillRect(20, 268, 720, 26);
+      ctx.fillStyle = '#9c5a3c'; ctx.fillRect(90, 46, 580, 222);
+      ctx.fillStyle = '#3b4252'; ctx.fillRect(250, 14, 280, 30);
+      ctx.fillStyle = '#f8f9fa'; ctx.font = 'bold 18px "Jua", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('대교초등학교', 390, 35);
 
-          ctx.lineWidth = 1.5;
-          raindrops.forEach(r => {
-            r.x += r.speedX;
-            r.y += r.speedY;
-            if (r.y > canvas.height) {
-              if (Math.random() < 0.35) {
-                splashes.push({ x: r.x, y: canvas.height - 12 - Math.random() * 35, radius: 1, alpha: 0.7 });
-              }
-              r.y = -20;
-              r.x = Math.random() * (canvas.width + 100);
-            }
-            if (r.x < -20) r.x += canvas.width + 40;
-
-            ctx.strokeStyle = `rgba(186, 230, 253, ${r.alpha})`;
-            ctx.beginPath();
-            ctx.moveTo(r.x, r.y);
-            ctx.lineTo(r.x + r.speedX * 1.5, r.y + r.len);
-            ctx.stroke();
-          });
-
-          for (let i = splashes.length - 1; i >= 0; i--) {
-            const s = splashes[i];
-            s.radius += 0.6;
-            s.alpha -= 0.035;
-            if (s.alpha <= 0) {
-              splashes.splice(i, 1);
-              continue;
-            }
-            ctx.strokeStyle = `rgba(125, 211, 252, ${s.alpha})`;
-            ctx.lineWidth = 1.2;
-            ctx.beginPath();
-            ctx.ellipse(s.x, s.y, s.radius * 2.2, s.radius * 0.6, 0, 0, Math.PI * 2);
-            ctx.stroke();
+      const broken = new Set(['0-3', '1-7', '2-1', '3-8']);
+      for (let row = 0; row < 4; row++) {
+        for (let col = 0; col < 10; col++) {
+          const wx = 115 + col * 54; const wy = 58 + row * 48;
+          if (broken.has(`${row}-${col}`)) {
+            ctx.fillStyle = '#1e2235'; ctx.fillRect(wx, wy, 38, 34);
+            ctx.strokeStyle = '#adb5bd'; ctx.beginPath(); ctx.moveTo(wx, wy); ctx.lineTo(wx + 20, wy + 18); ctx.stroke();
+          } else {
+            ctx.fillStyle = '#ffe066'; ctx.fillRect(wx, wy, 38, 34);
           }
         }
-        requestAnimationFrame(animateRain);
       }
-      animateRain();
-    })();
-
-    /* ============================================================================
-       3. 구역 정의 & 초등 3학년 수학 퀘스트 (복도 -> 교실 뒤 -> 책상구역 -> 교실 앞)
-       ============================================================================ */
-    const ZONES = {
-      hallway: {
-        id: 'hallway',
-        name: '1단계 · 3학년 1반 앞 복도 & 신발장 (기초 튜토리얼)',
-        shortName: '복도',
-        floorColor: '#ad7646',
-        wallColor: '#e2e8f0'
-      },
-      back: {
-        id: 'back',
-        name: '2단계 · 교실 뒤 (게시판 & 태블릿 충전함)',
-        shortName: '교실 뒤',
-        floorColor: '#9e6838',
-        wallColor: '#dcd5c7'
-      },
-      desks: {
-        id: 'desks',
-        name: '3단계 · 교실 가운데 (책상 구역)',
-        shortName: '책상구역',
-        floorColor: '#9e6838',
-        wallColor: '#ddd7ca'
-      },
-      front: {
-        id: 'front',
-        name: '4단계 · 교실 앞쪽 (TV & 칠판 최종 복구)',
-        shortName: '교실 앞',
-        floorColor: '#996434',
-        wallColor: '#e5e0d5'
-      }
-    };
-
-    const QUESTS = [
-      {
-        id: 0,
-        isTutorial: true,
-        stepLabel: '1 복도 개념① (가장 쉬움)',
-        zone: 'hallway',
-        x: 0.68,
-        y: 0.65,
-        monsterName: '미이라 머레이',
-        monsterEmoji: '🧟',
-        damagedItem: '지워진 복도 안전선',
-        monsterQuote: '"크흐흐! 가장 기초가 되는 들이 단위 읽기와 1 L의 관계를 먼저 확인해 보자!"',
-        snackName: '튜토리얼 에너지 바',
-        snackEmoji: '🍫',
-        question: '[기초 개념 1] 주어진 들이를 바르게 읽고, 1 L와 같은 양을 고른 것은 무엇일까요?\n[ 2 L 400 mL ]',
-        visualType: 'beaker_read',
-        options: [
-          '2킬로그램 400그램 / 1 L = 100 mL',
-          '2리터 400밀리리터 / 1 L = 100 mL',
-          '2리터 400밀리리터 / 1 L = 1000 mL',
-          '2400리터 / 1 L = 10000 mL'
-        ],
-        answerIndex: 2,
-        explanation: 'L는 리터, mL는 밀리리터라고 읽으며, 1 L = 1000 mL입니다!'
-      },
-      {
-        id: 1,
-        isTutorial: true,
-        stepLabel: '2 복도 개념② (뒷문 앞)',
-        zone: 'hallway',
-        x: 0.30,
-        y: 0.60,
-        monsterName: '늑대인간 웨인',
-        monsterEmoji: '🐺',
-        damagedItem: '3-1 교실 뒷문 잠금장치',
-        monsterQuote: '"아우~ 뒷문 앞이다! 저울 눈금을 바르게 읽으면 교실 뒷편으로 들어갈 수 있다!"',
-        snackName: '달콤 딸기 마카롱',
-        snackEmoji: '🧁',
-        question: '[기초 개념 2] 저울의 눈금을 읽어 몇 kg 몇 g인지 고르세요. (작은 눈금 한 칸은 100 g입니다)',
-        visualType: 'scale_1400',
-        options: [
-          '1 kg 40 g',
-          '1 kg 400 g',
-          '14 kg',
-          '400 g'
-        ],
-        answerIndex: 1,
-        explanation: '바늘이 1 kg을 지나 작은 눈금 4칸을 더 가리키므로 1 kg 400 g입니다!'
-      },
-      {
-        id: 2,
-        isTutorial: false,
-        stepLabel: '3 교실 뒤 수리① (단위)',
-        zone: 'back',
-        x: 0.30,
-        y: 0.60,
-        monsterName: '프랑켄슈타인 프랭크',
-        monsterEmoji: '🧌',
-        damagedItem: '망가진 크리스마스 트리 게시판',
-        monsterQuote: '"교실 뒷편에 잘 왔다! 들이의 단위 사이의 관계가 잘못된 것을 찾아 게시판을 고쳐라!"',
-        snackName: '파워 초코우유',
-        snackEmoji: '🧃',
-        question: '[단위 이해] 다음 중 들이의 단위 사이의 관계가 잘못된 것은 어느 것인가요?',
-        visualType: 'unit_card',
-        options: [
-          '① 1 L = 1000 mL',
-          '② 3000 mL = 3 L',
-          '③ 5002 mL = 5 L 2 mL',
-          '④ 7 L 40 mL = 740 mL'
-        ],
-        answerIndex: 3,
-        explanation: '7 L = 7000 mL이므로 7 L 40 mL는 740 mL가 아니라 7040 mL입니다!'
-      },
-      {
-        id: 3,
-        isTutorial: false,
-        stepLabel: '4 교실 뒤 수리② (무게 1t)',
-        zone: 'back',
-        x: 0.65,
-        y: 0.62,
-        monsterName: '투명인간 그리핀',
-        monsterEmoji: '🕶️',
-        damagedItem: '기울어진 뒤 사물함',
-        monsterQuote: '"무게가 1 t(톤)보다 무거운 물건을 찾으면 뒤 사물함을 반듯하게 복구해 주마!"',
-        snackName: '황금 붕어빵',
-        snackEmoji: '🥐',
-        question: '[무게 감각] 다음 중 무게가 1 t(1000 kg)보다 무거운 것은 어느 것인가요?',
-        visualType: 'heavy_items',
-        options: [
-          '① 테니스 라켓',
-          '② 야구 방망이',
-          '③ 자동차',
-          '④ 킥보드'
-        ],
-        answerIndex: 2,
-        explanation: '1 t = 1000 kg이며, 자동차는 보통 1 t보다 무겁습니다!'
-      },
-      {
-        id: 4,
-        isTutorial: false,
-        stepLabel: '5 책상구역 수리① (합)',
-        zone: 'desks',
-        x: 0.28,
-        y: 0.62,
-        monsterName: '뱀파이어 메이비스',
-        monsterEmoji: '🧛‍♀️',
-        damagedItem: '어질러진 앞줄 모둠 책상',
-        monsterQuote: '"교실 앞쪽으로 한 걸음 더! 두 주스의 전체 들이를 합산해 줄래?"',
-        snackName: '무지개 별빛 젤리',
-        snackEmoji: '🍬',
-        question: '[들이의 덧셈] 냉장고에 블루베리주스가 3 L 300 mL, 딸기주스가 5 L 200 mL 있습니다. 주스는 모두 몇 L 몇 mL인가요?',
-        visualType: 'juice_bottles',
-        options: [
-          '8 L 100 mL',
-          '7 L 500 mL',
-          '8 L 500 mL',
-          '9 L 500 mL'
-        ],
-        answerIndex: 2,
-        explanation: '3 L 300 mL + 5 L 200 mL = 8 L 500 mL입니다!'
-      },
-      {
-        id: 5,
-        isTutorial: false,
-        stepLabel: '6 책상구역 수리② (비교)',
-        zone: 'desks',
-        x: 0.72,
-        y: 0.60,
-        monsterName: '젤리 몬스터 블라비',
-        monsterEmoji: '🍮',
-        damagedItem: '쓰러진 학급 문고 & 책상',
-        monsterQuote: '"g과 kg 단위를 통일해서 떡볶이 떡을 가장 많이 주운 친구를 맞혀 봐!"',
-        snackName: '에너지 치즈버거',
-        snackEmoji: '🍔',
-        question: '[무게의 비교] 떡볶이 떡을 재원이는 3400 g 주웠고, 지수는 3 kg 800 g, 슬기는 3 kg 200 g 주웠습니다. 가장 많이 주운 사람은 누구인가요?',
-        visualType: 'ricecake_compare',
-        options: [
-          '재원 (3400 g)',
-          '지수 (3 kg 800 g)',
-          '슬기 (3 kg 200 g)',
-          '세 명 모두 같다'
-        ],
-        answerIndex: 1,
-        explanation: '3400 g = 3 kg 400 g이므로 지수(3 kg 800 g)가 가장 많이 주웠습니다!'
-      },
-      {
-        id: 6,
-        isTutorial: false,
-        stepLabel: '7 교실 앞 수리① (차)',
-        zone: 'front',
-        x: 0.32,
-        y: 0.62,
-        monsterName: '유령 요리사',
-        monsterEmoji: '👨‍🍳',
-        damagedItem: '교실 앞 대형 TV',
-        monsterQuote: '"드디어 교실 앞 TV 앞이다! 받아내림이 있는 들이의 뺄셈을 풀어야 TV가 켜진다!"',
-        snackName: '무적 허니 도넛',
-        snackEmoji: '🍩',
-        question: '[들이의 뺄셈 · 심화] 우유가 4 L 500 mL 있었습니다. 어제 1 L 200 mL, 오늘 700 mL를 마셨다면 남은 우유는 몇 L 몇 mL인가요?',
-        visualType: 'milk_subtract',
-        options: [
-          '3 L 600 mL',
-          '2 L 400 mL',
-          '3 L 300 mL',
-          '2 L 600 mL'
-        ],
-        answerIndex: 3,
-        explanation: '4 L 500 mL - 1 L 200 mL - 700 mL = 2 L 600 mL입니다!'
-      },
-      {
-        id: 7,
-        isTutorial: false,
-        isBoss: true,
-        stepLabel: '8 교실 앞 최종 수리 (칠판)',
-        zone: 'front',
-        x: 0.68,
-        y: 0.60,
-        monsterName: '드라큘라 백작 (최종 보스)',
-        monsterEmoji: '🧛‍♂️',
-        damagedItem: '교실 앞 화이트보드 칠판',
-        monsterQuote: '"크하하! 가장 어려운 양팔저울 추론 문제를 풀고 간식 파워업으로 교실 앞 칠판을 완성해 보아라!"',
-        snackName: '승리의 황금 왕관 케이크',
-        snackEmoji: '🎂',
-        question: '[최고 난이도 · 추론] 양팔저울로 귤, 자두, 방울토마토의 무게를 비교했습니다. 가장 무거운 것부터 순서대로 나열한 것은 어느 것인가요?\n(가) 자두 2개 = 귤 3개   /   (나) 귤 3개 = 방울토마토 5개',
-        visualType: 'balance_scale',
-        options: [
-          '방울토마토 → 귤 → 자두',
-          '귤 → 자두 → 방울토마토',
-          '자두 → 귤 → 방울토마토',
-          '자두 → 방울토마토 → 귤'
-        ],
-        answerIndex: 2,
-        explanation: '같은 무게일 때 개수가 적을수록 1개가 무거우므로 자두 > 귤 > 방울토마토 순서입니다!'
-      }
-    ];
-
-    /* 숨겨진 사탕 보너스 3종 */
-    const BONUS_CANDIES = [
-      {
-        id: 'bonus_shoes',
-        zone: 'hallway',
-        x: 0.50,
-        y: 0.45,
-        landmarkLabel: '복도 신발장 & 선생님 신발 위 숨은 사탕',
-        category: '보너스 퀴즈 ① · 진분수·가분수·대분수 구별',
-        monsterName: '반짝 신발장 요정',
-        monsterEmoji: '👠',
-        monsterQuote: '"복도 신발장과 선생님 신발 근처 숨은 사탕을 찾았네! 진분수, 가분수, 대분수를 구별해 보렴!"',
-        question: '분수 3/5, 7/4, 1과 2/3 를 순서대로 바르게 구별한 것은 어느 것인가요?',
-        options: [
-          '가분수 → 진분수 → 대분수',
-          '진분수 → 대분수 → 가분수',
-          '진분수 → 가분수 → 대분수',
-          '대분수 → 가분수 → 진분수'
-        ],
-        answerIndex: 2,
-        explanation: '3/5는 진분수, 7/4는 가분수, 1과 2/3는 대분수입니다!'
-      },
-      {
-        id: 'bonus_tablet',
-        zone: 'back',
-        x: 0.85,
-        y: 0.45,
-        landmarkLabel: '태블릿 충전함 위 숨은 사탕',
-        category: '보너스 퀴즈 ② · 세 자리 수 ÷ 한 자리 수',
-        monsterName: '태블릿 충전함 요정',
-        monsterEmoji: '📱',
-        monsterQuote: '"태블릿 충전함 위까지 점프했구나! 세 자리 수 나눗셈 보너스 문제를 풀어봐!"',
-        question: '태블릿 348대를 충전함 4칸에 똑같이 나누어 넣으려고 합니다. 한 칸에 몇 대씩 넣어야 할까요? (348 ÷ 4)',
-        options: ['82대', '87대', '78대', '92대'],
-        answerIndex: 1,
-        explanation: '348 ÷ 4 = 87이므로 한 칸에 87대씩 넣어야 합니다!'
-      },
-      {
-        id: 'bonus_tv',
-        zone: 'front',
-        x: 0.20,
-        y: 0.45,
-        landmarkLabel: '교실 앞 TV 옆 숨은 사탕',
-        category: '보너스 퀴즈 ③ · 곱셈구구',
-        monsterName: '교실 TV 요정',
-        monsterEmoji: '📺',
-        monsterQuote: '"교실 앞 TV 옆 숨은 사탕을 점프로 잡았구나! 곱셈구구 보너스 문제야!"',
-        question: '교실 TV 화면에 별이 한 줄에 8개씩 7줄 나타나 있습니다. 별은 모두 몇 개일까요? (8 × 7)',
-        options: ['54개', '48개', '63개', '56개'],
-        answerIndex: 3,
-        explanation: '8단 곱셈구구: 8 × 7 = 56개입니다!'
-      }
-    ];
-
-    /* ============================================================================
-       4. 게임 상태 관리
-       ============================================================================ */
-    const state = {
-      studentNumber: '',
-      nickname: '',
-      avatarColor: '#ef4444',
-      currentZone: 'hallway',
-      completedQuests: [],
-      eatenSnacks: [],
-      collectedBonuses: [],
-      elapsedSeconds: 0,
-      timerInterval: null,
-      wrongRecords: [],
-      totalAttempts: 0,
-      correctAttempts: 0,
-      activeQuestId: null,
-      activeBonusId: null,
-      guideTargetQuestId: 0,
-      isGameRunning: false,
-      player: {
-        x: 0.5,
-        y: 0.78,
-        z: 0,
-        vz: 0,
-        jumpCount: 0,
-        flipAngle: 0,
-        facing: 'right'
-      },
-      keys: {},
-      joyVec: { x: 0, y: 0 },
-      windowRain: Array.from({ length: 24 }, () => ({
-        x: Math.random(),
-        y: Math.random(),
-        spd: 0.018 + Math.random() * 0.012
-      }))
-    };
-
-    function getPixelAvatarSVG(shirtColor = '#ef4444', hasAura = false) {
-      return `
-        <svg viewBox="0 0 32 32" class="w-full h-full pixelated ${hasAura ? 'drop-shadow-[0_0_6px_rgba(250,204,21,0.95)]' : ''}">
-          <rect x="9" y="3" width="14" height="4" fill="#1c1917"/>
-          <rect x="8" y="5" width="16" height="4" fill="#1c1917"/>
-          <rect x="9" y="8" width="14" height="9" fill="#fed7aa"/>
-          <rect x="11" y="11" width="2" height="3" fill="#0f172a"/>
-          <rect x="19" y="11" width="2" height="3" fill="#0f172a"/>
-          <rect x="10" y="14" width="2" height="1" fill="#fb7185"/>
-          <rect x="20" y="14" width="2" height="1" fill="#fb7185"/>
-          <rect x="8" y="17" width="16" height="8" fill="${shirtColor}"/>
-          <rect x="6" y="18" width="2" height="6" fill="#fed7aa"/>
-          <rect x="24" y="18" width="2" height="6" fill="#fed7aa"/>
-          <rect x="9" y="25" width="6" height="5" fill="#1e3a8a"/>
-          <rect x="17" y="25" width="6" height="5" fill="#1e3a8a"/>
-          <rect x="8" y="29" width="7" height="2" fill="#334155"/>
-          <rect x="17" y="29" width="7" height="2" fill="#334155"/>
-        </svg>
-      `;
+      drawPixelCharacter(ctx, 155, 258, 1.15, '#fa5252', false, false);
+      drawPixelMonster(ctx, 590, 258, 'dracula', 1.2);
     }
 
-    (function populateStudentNumbers() {
-      const sel = document.getElementById('student-number');
-      for (let i = 1; i <= 19; i++) {
-        const opt = document.createElement('option');
-        opt.value = String(i);
-        opt.textContent = `3학년 1반 ${i}번`;
-        sel.appendChild(opt);
+    /* 3. QUIZZES */
+    const MAIN_QUIZZES = [
+      {
+        id: 'tut_1', zone: 0, snackIdx: 0, category: '튜토리얼 ① · 들이 단위 읽기', rewardName: '에너지 쿠키',
+        monsterEmoji: '🐺', monsterName: '늑대인간 웨인', monsterLine: '복도를 지나 교실 뒷문으로 가려면 들이 단위부터 확인해 보자!',
+        question: '주어진 들이를 바르게 읽고, 1 L와 같은 mL를 고르세요. [ 2 L 400 mL ]',
+        visualHTML: '<div style="font-weight:800; color:#1864ab;">🥛 1 L 우유 2병과 400 mL 컵의 들이입니다.</div>',
+        type: 'choice',
+        options: ['2400 리터 / 1 L = 100 mL', '2 리터 400 밀리리터 / 1 L = 1000 mL', '2 킬로그램 400 그램 / 1 L = 1000 mL', '2 리터 400 밀리리터 / 1 L = 100 mL'],
+        answerIdx: 1,
+        explanation: '2 L 400 mL는 2 리터 400 밀리리터라고 읽으며, 1 L = 1000 mL입니다.'
+      },
+      {
+        id: 'tut_2', zone: 0, snackIdx: 0, category: '튜토리얼 ② · 저울 눈금 읽기', rewardName: '에너지 쿠키 (완성)',
+        monsterEmoji: '🐺', monsterName: '늑대인간 웨인', monsterLine: '좋아! 이제 저울 눈금을 읽으면 교실 뒷문을 열어줄게!',
+        question: '바늘이 1 kg을 지나 작은 눈금(100 g) 4칸을 가리킬 때 무게는 몇 kg 몇 g일까요?',
+        visualHTML: '<div style="font-weight:800;">⚖️ 1 kg 눈금 + 작은 눈금 4칸(400 g)</div>',
+        type: 'dual_input', labels: ['kg', 'g'], answers: [1, 400],
+        explanation: '1 kg에서 100 g 눈금 4칸만큼 더 갔으므로 1 kg 400 g입니다.'
+      },
+      {
+        id: 'z1_quiz', zone: 1, snackIdx: 1, category: '교실 뒷편 · 단위 관계 찾기', rewardName: '딸기 파워주스',
+        monsterEmoji: '🧟', monsterName: '미라 머레이', monsterLine: '교실 뒷편 게시판을 고치려면 잘못된 단위 관계를 찾아라!',
+        question: '들이의 단위 사이의 관계가 잘못된 것은 어느 것인가요?',
+        visualHTML: '<div style="font-size:14px;">💡 1 L = 1000 mL임을 떠올려 보세요.</div>',
+        type: 'choice',
+        options: ['① 1 L = 1000 mL', '② 3000 mL = 3 L', '③ 1002 mL = 1 L 2 mL', '④ 7 L 40 mL = 740 mL'],
+        answerIdx: 3,
+        explanation: '7 L = 7000 mL이므로 7 L 40 mL는 7040 mL입니다.'
+      },
+      {
+        id: 'z2_quiz', zone: 2, snackIdx: 2, category: '책상 구역 · 들이의 덧셈', rewardName: '초코링 도넛',
+        monsterEmoji: '🔩', monsterName: '프랑켄슈타인 프랭크', monsterLine: '책상 구역을 복구하려면 두 주스의 들이 합을 구해라!',
+        question: '블루베리주스 3 L 200 mL와 딸기주스 1 L 300 mL를 합하면 모두 몇 L 몇 mL인가요?',
+        visualHTML: '<div style="font-weight:800; color:#5f3dc4;">🫐 3 L 200 mL + 🍓 1 L 300 mL = ?</div>',
+        type: 'dual_input', labels: ['L', 'mL'], answers: [4, 500],
+        explanation: '3 L + 1 L = 4 L, 200 mL + 300 mL = 500 mL이므로 4 L 500 mL입니다.'
+      },
+      {
+        id: 'z3_boss1', zone: 3, snackIdx: 3, category: '교실 앞 ① · 받아내림 들이 뺄셈', rewardName: '무지개 왕케이크',
+        monsterEmoji: '🧛‍♂️', monsterName: '드라큘라 백작', monsterLine: '교실 앞 TV와 칠판을 되찾으려면 내 마지막 두 문제를 풀어라!',
+        question: '우유 4 L 500 mL 중 지혜가 1 L 200 mL, 동생이 700 mL를 마셨다면 남은 우유는 몇 L 몇 mL인가요?',
+        visualHTML: '<div style="font-weight:800; color:#c92a2a;">🥛 4 L 500 mL - 1 L 900 mL = ?</div>',
+        type: 'dual_input', labels: ['L', 'mL'], answers: [2, 600],
+        explanation: '4 L 500 mL에서 1 L 900 mL를 빼면 2 L 600 mL가 남습니다.'
+      },
+      {
+        id: 'z3_boss2', zone: 3, snackIdx: 3, category: '교실 앞 ② · 양팔저울 무게 추론', rewardName: '교실 복구 완료 열쇠',
+        monsterEmoji: '🧛‍♂️', monsterName: '드라큘라 백작', monsterLine: '마지막 관문이다! 가장 무거운 과일부터 순서대로 고르거라!',
+        question: '자두 2개 = 감 1개, 감 2개 = 복숭아 1개와 무게가 같을 때 가장 무거운 것부터 순서대로 고르세요.',
+        visualHTML: '<div style="font-weight:800;">⚖️ 자두 2개 = 감 1개 &nbsp;|&nbsp; 감 2개 = 복숭아 1개</div>',
+        type: 'choice',
+        options: ['자두 ➔ 감 ➔ 복숭아', '감 ➔ 복숭아 ➔ 자두', '복숭아 ➔ 감 ➔ 자두', '복숭아 ➔ 자두 ➔ 감'],
+        answerIdx: 2,
+        explanation: '복숭아 1개 = 감 2개 = 자두 4개이므로 복숭아 ➔ 감 ➔ 자두 순서로 무겁습니다.'
       }
-    })();
+    ];
 
-    document.querySelectorAll('.color-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        SoundFX.click();
-        document.querySelectorAll('.color-btn').forEach(b => {
-          b.classList.remove('border-4', 'border-slate-900');
-          b.classList.add('border-2', 'border-slate-400');
-        });
-        btn.classList.remove('border-2', 'border-slate-400');
-        btn.classList.add('border-4', 'border-slate-900');
-        state.avatarColor = btn.dataset.color;
+    const fracHTML = (w, n, d) => `${w ? `<span>${w}</span>` : ''}<span class="frac"><span class="top">${n}</span><span class="bottom">${d}</span></span>`;
+
+    const BONUS_CANDIES = [
+      {
+        id: 'bonus_shoe', zone: 0, x: 255, y: 125, collected: false, icon: '🍬',
+        category: '선생님 신발 근처 숨겨진 사탕 · 분수 구별', rewardName: '신발장 황금 사탕',
+        monsterEmoji: '👟', monsterName: '신발장 요정', monsterLine: '선생님 신발 근처 사탕을 찾았구나! 진분수·가분수·대분수를 구별해 보렴!',
+        question: `분수 ${fracHTML('', 3, 5)}, ${fracHTML('', 7, 4)}, ${fracHTML('1', 2, 3)} 를 순서대로 바르게 구별한 것은 무엇인가요?`,
+        visualHTML: `<div>${fracHTML('', 3, 5)} &nbsp;/&nbsp; ${fracHTML('', 7, 4)} &nbsp;/&nbsp; ${fracHTML('1', 2, 3)}</div>`,
+        type: 'choice',
+        options: ['가분수 ➔ 진분수 ➔ 대분수', '진분수 ➔ 대분수 ➔ 가분수', '대분수 ➔ 가분수 ➔ 진분수', '진분수 ➔ 가분수 ➔ 대분수'],
+        answerIdx: 3,
+        explanation: `${fracHTML('', 3, 5)}은 진분수, ${fracHTML('', 7, 4)}은 가분수, ${fracHTML('1', 2, 3)}는 대분수입니다.`
+      },
+      {
+        id: 'bonus_tablet', zone: 1, x: 750, y: 125, collected: false, icon: '🍭',
+        category: '태블릿 충전함 근처 숨겨진 사탕 · 세 자리 수 ÷ 한 자리 수', rewardName: '충전함 무지개 사탕',
+        monsterEmoji: '📱', monsterName: '태블릿 요정', monsterLine: '태블릿 충전함 위 사탕을 발견했네! 나눗셈 몫을 구해 보자!',
+        question: '세 자리 수 나누기 한 자리 수 문제입니다. 348 ÷ 4 의 몫은 얼마인가요?',
+        visualHTML: '<div style="font-size:18px; font-weight:900; color:#1864ab;">348 ÷ 4 = ?</div>',
+        type: 'single_input', label: '몫', answer: 87,
+        explanation: '348 ÷ 4 = 87입니다.'
+      },
+      {
+        id: 'bonus_tv', zone: 3, x: 740, y: 125, collected: false, icon: '🍬',
+        category: '교실 앞 TV 근처 숨겨진 사탕 · 곱셈구구', rewardName: 'TV 별빛 사탕',
+        monsterEmoji: '📺', monsterName: 'TV 요정', monsterLine: '교실 앞 TV 위 사탕까지 점프하다니 대단해! 곱셈구구 문제를 풀어봐!',
+        question: '한 상자에 8개씩 7상자 들어 있는 간식은 모두 몇 개일까요? (8 × 7)',
+        visualHTML: '<div style="font-size:18px; font-weight:900; color:#e8590c;">8 × 7 = ?</div>',
+        type: 'single_input', label: '개', answer: 56,
+        explanation: '8 × 7 = 56개입니다.'
+      }
+    ];
+
+    const ZONES = [
+      { id: 0, name: '대교초 3-1 · 복도 (튜토리얼)', shortName: '복도', wallColor: '#f4f1ea', floorColor: '#d49a5a', boardTitle: '🏫 3학년 1반 앞 복도 · 들이와 무게 튜토리얼', npc: { x: 470, y: 280, type: 'wayne', label: '늑대인간 웨인 (튜토리얼)', quizIds: ['tut_1', 'tut_2'] }, exitDoor: { x: 140, y: 260, label: '3-1 교실 뒷문 입장 ➔', targetZone: 1 } },
+      { id: 1, name: '대교초 3-1 · 교실 뒷편', shortName: '교실 뒷편', wallColor: '#e9e3d5', floorColor: '#c98a4b', boardTitle: '🎄 3학년 1반 교실 뒷편 게시판 & 태블릿 충전함', npc: { x: 470, y: 280, type: 'murray', label: '미라 머레이', quizIds: ['z1_quiz'] }, exitDoor: { x: 820, y: 260, label: '책상 구역으로 ➔', targetZone: 2 } },
+      { id: 2, name: '대교초 3-1 · 책상 구역', shortName: '책상 구역', wallColor: '#ece6d8', floorColor: '#c58344', boardTitle: '📚 3학년 1반 책상 구역', npc: { x: 470, y: 280, type: 'frank', label: '프랑켄슈타인 프랭크', quizIds: ['z2_quiz'] }, exitDoor: { x: 820, y: 260, label: '교실 앞 TV·칠판으로 ➔', targetZone: 3 } },
+      { id: 3, name: '대교초 3-1 · 교실 앞 (TV·칠판)', shortName: '교실 앞', wallColor: '#e6dfd1', floorColor: '#b87638', boardTitle: '📺 3학년 1반 앞 칠판 & TV · 최종 복구전!', npc: { x: 480, y: 275, type: 'dracula', label: '드라큘라 백작 (보스)', quizIds: ['z3_boss1', 'z3_boss2'] }, teacherPos: { x: 640, y: 260 }, exitDoor: null }
+    ];
+
+    /* 4. STATE & SETUP */
+    const State = {
+      studentNum: 1, nickname: '', shirtColor: '#fa5252',
+      currentZone: 0, unlockedZone: 0, solvedQuizIds: new Set(),
+      snacksUnlocked: [false, false, false, false], snacksEaten: false,
+      bonusCollected: 0, powerLevel: 1, totalAttempts: 0, correctAttempts: 0,
+      wrongNotes: [], startTime: 0, elapsedSec: 0, timerInterval: null, gameRunning: false,
+      activeQuiz: null, isBonusQuiz: false,
+      player: { x: 460, y: 360, z: 0, vz: 0 },
+      input: { joyX: 0, joyY: 0, keys: {} }
+    };
+
+    const numSelect = document.getElementById('student-num');
+    for (let i = 1; i <= 19; i++) {
+      const opt = document.createElement('option'); opt.value = i; opt.textContent = `${i}번`; numSelect.appendChild(opt);
+    }
+
+    function updateAvatarPreviews() {
+      ['avatar-preview-canvas', 'briefing-avatar-canvas'].forEach(id => {
+        const c = document.getElementById(id); const ctx = c.getContext('2d');
+        ctx.clearRect(0, 0, c.width, c.height);
+        drawPixelCharacter(ctx, 38, 72, 1.85, State.shirtColor, false, false);
+      });
+    }
+
+    document.querySelectorAll('.swatch').forEach(sw => {
+      sw.addEventListener('click', () => {
+        document.querySelectorAll('.swatch').forEach(s => s.classList.remove('selected'));
+        sw.classList.add('selected'); State.shirtColor = sw.dataset.color; SoundFX.click(); updateAvatarPreviews();
       });
     });
 
-    /* ============================================================================
-       5. 로그인 및 본인 확인 단계
-       ============================================================================ */
+    function showToast(msg) {
+      const t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block';
+      clearTimeout(t._timer); t._timer = setTimeout(() => { t.style.display = 'none'; }, 2400);
+    }
+
+    function openLoginModal() {
+      SoundFX.click();
+      document.getElementById('login-modal').classList.add('active');
+      document.getElementById('step-input-area').style.display = 'block';
+      document.getElementById('step-verify-area').style.display = 'none';
+      updateAvatarPreviews();
+    }
+    document.getElementById('btn-open-login').addEventListener('click', openLoginModal);
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' &&
-          !document.getElementById('title-screen').classList.contains('hidden') &&
-          document.getElementById('login-modal').classList.contains('hidden')) {
+      if (document.getElementById('title-screen').classList.contains('active') && !document.getElementById('login-modal').classList.contains('active')) {
         openLoginModal();
       }
     });
 
-    function openLoginModal() {
+    document.getElementById('btn-sound-toggle').addEventListener('click', (e) => {
+      SoundFX.enabled = !SoundFX.enabled;
+      e.target.textContent = SoundFX.enabled ? '🔊 소리 켜짐' : '🔇 소리 꺼짐';
+      document.getElementById('btn-game-sound').textContent = SoundFX.enabled ? '🔊' : '🔇';
+    });
+    document.getElementById('btn-game-sound').addEventListener('click', (e) => {
+      SoundFX.enabled = !SoundFX.enabled;
+      e.target.textContent = SoundFX.enabled ? '🔊' : '🔇';
+      document.getElementById('btn-sound-toggle').textContent = SoundFX.enabled ? '🔊 소리 켜짐' : '🔇 소리 꺼짐';
+    });
+    document.getElementById('btn-fullscreen').addEventListener('click', () => {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      else document.exitFullscreen().catch(() => {});
+    });
+
+    document.getElementById('btn-to-verify').addEventListener('click', () => {
+      const nick = document.getElementById('student-nick').value.trim();
+      if (!nick) { showToast('탐험가 닉네임을 입력해 주세요!'); return; }
       SoundFX.click();
-      const modal = document.getElementById('login-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      document.getElementById('login-step-1').classList.remove('hidden');
-      document.getElementById('login-step-2').classList.add('hidden');
-    }
-
-    function closeLoginModal() {
-      SoundFX.click();
-      const modal = document.getElementById('login-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function proceedToVerification() {
-      SoundFX.click();
-      const num = document.getElementById('student-number').value;
-      const nick = document.getElementById('student-nickname').value.trim();
-      const errEl = document.getElementById('login-error');
-
-      if (!num || !nick) {
-        errEl.classList.remove('hidden');
-        return;
-      }
-      errEl.classList.add('hidden');
-      state.studentNumber = num;
-      state.nickname = nick;
-
-      document.getElementById('verify-avatar-preview').innerHTML = getPixelAvatarSVG(state.avatarColor);
-      document.getElementById('verify-identity-text').textContent = `3학년 1반 ${num}번 · ${nick}`;
+      State.studentNum = parseInt(document.getElementById('student-num').value, 10);
+      State.nickname = nick;
+      document.getElementById('verify-statement').innerHTML =
+        `소속: <b>대교초등학교 3학년 1반</b><br>출석 번호: <b>${State.studentNum}번</b> &nbsp;|&nbsp; 닉네임: <b>${State.nickname}</b>`;
       document.getElementById('verify-checkbox').checked = false;
-      document.getElementById('verify-error').classList.add('hidden');
-
-      document.getElementById('login-step-1').classList.add('hidden');
-      document.getElementById('login-step-2').classList.remove('hidden');
-    }
-
-    function backToLoginStep1() {
-      SoundFX.click();
-      document.getElementById('login-step-2').classList.add('hidden');
-      document.getElementById('login-step-1').classList.remove('hidden');
-    }
-
-    function confirmIdentity() {
-      SoundFX.click();
-      if (!document.getElementById('verify-checkbox').checked) {
-        document.getElementById('verify-error').classList.remove('hidden');
-        return;
-      }
-      closeLoginModal();
-      document.getElementById('title-screen').classList.add('hidden');
-
-      document.getElementById('ready-modal-title').textContent =
-        `3학년 1반 ${state.studentNumber}번 · ${state.nickname} 탐험가, 준비됐나요?`;
-      document.getElementById('ready-avatar-box').innerHTML = getPixelAvatarSVG(state.avatarColor);
-
-      const readyModal = document.getElementById('ready-modal');
-      readyModal.classList.remove('hidden');
-      readyModal.classList.add('flex');
-    }
-
-    function startGamePlay() {
+      document.getElementById('step-input-area').style.display = 'none';
+      document.getElementById('step-verify-area').style.display = 'block';
+    });
+    document.getElementById('btn-back-input').addEventListener('click', () => {
+      document.getElementById('step-verify-area').style.display = 'none';
+      document.getElementById('step-input-area').style.display = 'block';
+    });
+    document.getElementById('btn-confirm-verify').addEventListener('click', () => {
+      if (!document.getElementById('verify-checkbox').checked) { showToast('본인 확인 체크박스를 선택해 주세요!'); return; }
+      SoundFX.correct();
+      document.getElementById('login-modal').classList.remove('active');
+      document.getElementById('briefing-title').textContent = `3학년 1반 ${State.studentNum}번 · ${State.nickname} 탐험가, 준비됐나요?`;
+      document.getElementById('briefing-modal').classList.add('active');
+    });
+    document.getElementById('btn-start-mission').addEventListener('click', () => {
       SoundFX.powerUp();
-      const readyModal = document.getElementById('ready-modal');
-      readyModal.classList.add('hidden');
-      readyModal.classList.remove('flex');
+      document.getElementById('briefing-modal').classList.remove('active');
+      document.getElementById('title-screen').classList.remove('active');
+      document.getElementById('game-screen').classList.add('active');
+      startGameplay();
+    });
 
-      document.getElementById('game-screen').classList.remove('hidden');
-
-      state.isGameRunning = true;
-      state.currentZone = 'hallway';
-      state.player.x = 0.5;
-      state.player.y = 0.78;
-      state.guideTargetQuestId = 0;
-
-      renderFlowchart();
-      renderMinimap();
-      renderSnackInventory();
-      updateTopHUD();
-      startTimer();
-      resizeGameCanvas();
+    /* 5. GAMEPLAY ENGINE */
+    const WORLD_W = 920, WORLD_H = 540;
+    function startGameplay() {
+      State.currentZone = 0; State.unlockedZone = 0; State.solvedQuizIds.clear();
+      State.snacksUnlocked = [false, false, false, false]; State.snacksEaten = false;
+      State.bonusCollected = 0; State.powerLevel = 1; State.totalAttempts = 0; State.correctAttempts = 0;
+      State.wrongNotes = []; State.startTime = Date.now(); State.elapsedSec = 0; State.gameRunning = true;
+      State.player.x = 460; State.player.y = 360; State.player.z = 0; State.player.vz = 0;
+      BONUS_CANDIES.forEach(b => { b.collected = false; });
+      updateQuestSidebar(); updateSnackUI();
+      clearInterval(State.timerInterval);
+      State.timerInterval = setInterval(() => {
+        if (!State.gameRunning) return;
+        State.elapsedSec = Math.floor((Date.now() - State.startTime) / 1000);
+        document.getElementById('hud-timer').textContent = formatTime(State.elapsedSec);
+      }, 500);
       requestAnimationFrame(gameLoop);
-    }
-
-    /* ============================================================================
-       6. 상단 HUD, 순서도, 간식 파워업 및 구역 이동
-       ============================================================================ */
-    function startTimer() {
-      if (state.timerInterval) clearInterval(state.timerInterval);
-      state.timerInterval = setInterval(() => {
-        if (!state.isGameRunning) return;
-        state.elapsedSeconds++;
-        document.getElementById('hud-timer').textContent = formatTime(state.elapsedSeconds);
-      }, 1000);
     }
 
     function formatTime(sec) {
-      const m = String(Math.floor(sec / 60)).padStart(2, '0');
-      const s = String(sec % 60).padStart(2, '0');
-      return `${m}:${s}`;
+      return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
     }
 
-    function updateTopHUD() {
-      const z = ZONES[state.currentZone];
-      document.getElementById('hud-sub-location').textContent = z.name;
-      document.getElementById('minimap-zone-badge').textContent = z.shortName;
-
-      const collected = state.completedQuests.length;
-      const eaten = state.eatenSnacks.length;
-      const bonus = state.collectedBonuses.length;
-
-      document.getElementById('hud-snack-count').textContent = `${collected}/8`;
-      document.getElementById('hud-bonus-count').textContent = `${bonus}/3`;
-      document.getElementById('hud-power').textContent = `Lv.${1 + eaten + bonus}`;
-
-      const nextQ = QUESTS.find(q => !state.completedQuests.includes(q.id));
-      let bannerMsg = '';
-      if (!nextQ) {
-        bannerMsg = '모든 교실 복구 완료! 엔딩을 확인합니다!';
-      } else if (nextQ.isTutorial) {
-        bannerMsg = `튜토리얼: 복도에서 [${nextQ.monsterName}] 개념 퀴즈를 풀고 왼쪽 뒷문으로 교실 뒷편에 입장하세요!`;
-      } else if (nextQ.isBoss) {
-        if (eaten < 7) {
-          bannerMsg = `최종 수리 전 간식 가방의 [간식 먹고 파워업!]을 눌러 힘을 모은 뒤 드라큘라 백작에게 도전하세요!`;
-        } else {
-          bannerMsg = `파워업 완료! [교실 앞] 드라큘라 백작의 최고 난이도 문제를 해결해 칠판을 고치세요!`;
-        }
-      } else {
-        bannerMsg = `다음 단계: [${ZONES[nextQ.zone].shortName}]로 이동해 [${nextQ.monsterName}] 문제를 풀고 '${nextQ.damagedItem}'을(를) 고치세요!`;
-      }
-      document.getElementById('hud-quest-text').textContent = bannerMsg;
-      document.getElementById('hud-quest-text-mobile').textContent = bannerMsg;
+    function switchZone(zoneIdx) {
+      if (zoneIdx > State.unlockedZone) { showToast('현재 구역 문제를 먼저 해결해야 이동할 수 있습니다!'); SoundFX.wrong(); return; }
+      SoundFX.click(); State.currentZone = zoneIdx;
+      State.player.x = 150; State.player.y = 350; State.player.z = 0; State.player.vz = 0;
+      document.getElementById('hud-zone-name').textContent = ZONES[zoneIdx].name;
+      document.getElementById('minimap-zone-tag').textContent = `${zoneIdx + 1}/4`;
+      updateQuestSidebar();
     }
 
-    function renderFlowchart() {
-      const list = document.getElementById('flowchart-list');
-      list.innerHTML = '';
-      const tutorialDone = state.completedQuests.includes(0) && state.completedQuests.includes(1);
-
-      QUESTS.forEach(q => {
-        const isDone = state.completedQuests.includes(q.id);
-        const isLocked = !q.isTutorial && !tutorialDone;
-        const isTarget = state.guideTargetQuestId === q.id;
-
-        const btn = document.createElement('button');
-        btn.className = `w-full text-left px-2.5 py-1.5 rounded-xl border-2 flex items-center justify-between transition cursor-pointer ${
-          isDone
-            ? 'bg-emerald-100 border-emerald-600 text-emerald-900'
-            : isLocked
-            ? 'bg-slate-200 border-slate-400 text-slate-500'
-            : isTarget
-            ? 'bg-amber-200 border-slate-900 text-slate-900 shadow-xs'
-            : 'bg-white border-slate-400 text-slate-800 hover:bg-amber-50'
-        }`;
-
-        btn.innerHTML = `<span class="truncate">${isDone ? '✅' : isLocked ? '🔒' : '⭐'} ${q.stepLabel}</span>`;
-        btn.onclick = () => {
-          SoundFX.click();
-          if (isLocked) {
-            showToast('🔒 먼저 복도에서 튜토리얼 문제 2개를 완료해야 교실 뒷편으로 입장할 수 있습니다!');
-            return;
-          }
-          state.guideTargetQuestId = q.id;
-          if (state.currentZone !== q.zone) changeZone(q.zone);
-          renderFlowchart();
-          showToast(`⭐ 노란 별이 [${q.stepLabel}] 위치로 안내합니다!`);
-        };
-        list.appendChild(btn);
+    function updateQuestSidebar() {
+      document.querySelectorAll('.q-step-btn').forEach((btn, idx) => {
+        btn.classList.remove('active', 'done');
+        const iconSpan = btn.querySelector('span:last-child');
+        if (idx < State.unlockedZone) { btn.classList.add('done'); iconSpan.textContent = '✅'; }
+        else if (idx === State.currentZone) { btn.classList.add('active'); iconSpan.textContent = '⭐'; }
+        else if (idx <= State.unlockedZone) { iconSpan.textContent = '🔓'; }
+        else { iconSpan.textContent = '🔒'; }
       });
+      document.getElementById('bonus-count-lbl').textContent = `${State.bonusCollected}/3`;
     }
 
-    function renderMinimap() {
-      const container = document.getElementById('minimap-zones');
-      container.innerHTML = '';
-      const tutorialDone = state.completedQuests.includes(0) && state.completedQuests.includes(1);
+    document.querySelectorAll('.q-step-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchZone(parseInt(btn.dataset.zone, 10)));
+    });
 
-      Object.values(ZONES).forEach(z => {
-        const isCurrent = state.currentZone === z.id;
-        const isLocked = z.id !== 'hallway' && !tutorialDone;
-        const zoneQuests = QUESTS.filter(q => q.zone === z.id);
-        const zoneDone = zoneQuests.every(q => state.completedQuests.includes(q.id));
-
-        const btn = document.createElement('button');
-        btn.className = `px-2 py-1.5 rounded-lg text-[11px] font-bold flex items-center justify-between border transition cursor-pointer ${
-          isCurrent
-            ? 'bg-amber-400 text-slate-900 border-white'
-            : isLocked
-            ? 'bg-slate-700 text-slate-400 border-slate-600'
-            : 'bg-slate-600 hover:bg-slate-500 text-white border-slate-500'
-        }`;
-        btn.innerHTML = `<span>${isLocked ? '🔒' : zoneDone ? '✅' : '📍'} ${z.shortName}</span>`;
-        btn.onclick = () => {
-          SoundFX.click();
-          if (isLocked) {
-            showToast('🔒 복도 튜토리얼 2문제를 먼저 해결해야 교실 뒷편으로 입장할 수 있어요!');
-            return;
-          }
-          changeZone(z.id);
-        };
-        container.appendChild(btn);
-      });
-    }
-
-    function changeZone(zoneId) {
-      state.currentZone = zoneId;
-      state.player.x = 0.5;
-      state.player.y = 0.80;
-      renderMinimap();
-      updateTopHUD();
-      showToast(`🏫 [${ZONES[zoneId].name}] 구역으로 이동했습니다!`);
-    }
-
-    function renderSnackInventory() {
-      const grid = document.getElementById('snack-grid');
-      grid.innerHTML = '';
-      document.getElementById('inv-count').textContent = state.completedQuests.length;
-
-      const uneatenCount = state.completedQuests.filter(id => !state.eatenSnacks.includes(id)).length;
-      document.getElementById('btn-eat-all-snacks').disabled = uneatenCount === 0;
-
-      QUESTS.forEach(q => {
-        const hasSnack = state.completedQuests.includes(q.id);
-        const isEaten = state.eatenSnacks.includes(q.id);
-
-        const slot = document.createElement('button');
-        slot.className = `h-10 rounded-xl border-2 flex items-center justify-center text-lg relative transition ${
-          !hasSnack
-            ? 'bg-slate-200/80 border-dashed border-slate-400 text-slate-400 cursor-default'
-            : isEaten
-            ? 'bg-purple-100 border-purple-500 text-slate-900'
-            : 'bg-amber-200 border-slate-900 animate-bounce cursor-pointer shadow-xs'
-        }`;
-        slot.innerHTML = hasSnack
-          ? `<span>${q.snackEmoji}</span>${isEaten ? '<span class="absolute -bottom-1 -right-1 text-[10px] bg-purple-600 text-white rounded-full px-1">수리</span>' : ''}`
-          : '<span class="text-xs font-bold">?</span>';
-
-        if (hasSnack && !isEaten) {
-          slot.onclick = () => eatSingleSnack(q.id);
-        }
-        grid.appendChild(slot);
-      });
-    }
-
-    function eatSingleSnack(questId) {
-      if (state.eatenSnacks.includes(questId)) return;
-      state.eatenSnacks.push(questId);
-      SoundFX.powerUp();
-      const q = QUESTS.find(item => item.id === questId);
-      renderSnackInventory();
-      updateTopHUD();
-      showToast(`⚡ [${q.snackName}] 파워업! '${q.damagedItem}'이(가) 반짝반짝 수리되었습니다!`);
-    }
-
-    function eatAllSnacks() {
-      const uneaten = state.completedQuests.filter(id => !state.eatenSnacks.includes(id));
-      if (uneaten.length === 0) return;
-      uneaten.forEach(id => state.eatenSnacks.push(id));
-      SoundFX.powerUp();
-      renderSnackInventory();
-      updateTopHUD();
-      showToast(`🔥 간식 ${uneaten.length}개를 먹고 파워업! 망가진 교실 시설을 모두 고쳤습니다!`);
-    }
-
-    function toggleRightPanel() {
-      SoundFX.click();
-      const body = document.getElementById('right-panel-body');
-      const icon = document.getElementById('right-panel-toggle-icon');
-      body.classList.toggle('hidden');
-      icon.textContent = body.classList.contains('hidden') ? '▸' : '▾';
-    }
-
-    /* ============================================================================
-       7. 교실 및 복도 배경 렌더링
-       ============================================================================ */
-    const gameCanvas = document.getElementById('game-canvas');
-    const gCtx = gameCanvas.getContext('2d');
-
-    function resizeGameCanvas() {
-      gameCanvas.width = window.innerWidth;
-      gameCanvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resizeGameCanvas);
-
-    function drawRainyWindow(ctx, wx, wy, ww, wh) {
-      ctx.fillStyle = '#0f172a';
-      ctx.fillRect(wx, wy, ww, wh);
-      ctx.strokeStyle = '#64748b';
-      ctx.lineWidth = 3;
-      ctx.strokeRect(wx, wy, ww, wh);
-
-      ctx.strokeStyle = 'rgba(125, 211, 252, 0.55)';
-      ctx.lineWidth = 1.2;
-      state.windowRain.forEach(r => {
-        r.y += r.spd;
-        r.x -= 0.004;
-        if (r.y > 1) { r.y = 0; r.x = Math.random(); }
-        if (r.x < 0) r.x = 1;
-        const rx = wx + r.x * ww;
-        const ry = wy + r.y * wh;
-        ctx.beginPath();
-        ctx.moveTo(rx, ry);
-        ctx.lineTo(Math.max(wx, rx - 3), Math.min(wy + wh, ry + 8));
-        ctx.stroke();
-      });
-
-      ctx.strokeStyle = '#94a3b8';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(wx + ww / 2, wy);
-      ctx.lineTo(wx + ww / 2, wy + wh);
-      ctx.moveTo(wx, wy + wh / 2);
-      ctx.lineTo(wx + ww, wy + wh / 2);
-      ctx.stroke();
-    }
-
-    function drawClassroomEnvironment(ctx, w, h, zoneId) {
-      const z = ZONES[zoneId];
-      const horizonY = h * 0.44;
-
-      ctx.fillStyle = z.wallColor;
-      ctx.fillRect(0, 0, w, horizonY);
-      ctx.fillStyle = '#fef9c3';
-      ctx.fillRect(w * 0.18, h * 0.05, w * 0.18, 12);
-      ctx.fillRect(w * 0.64, h * 0.05, w * 0.18, 12);
-
-      const floorGrad = ctx.createLinearGradient(0, horizonY, 0, h);
-      floorGrad.addColorStop(0, z.floorColor);
-      floorGrad.addColorStop(1, '#73451d');
-      ctx.fillStyle = floorGrad;
-      ctx.fillRect(0, horizonY, w, h - horizonY);
-
-      ctx.strokeStyle = 'rgba(45, 18, 2, 0.25)';
-      ctx.lineWidth = 2;
-      for (let y = horizonY + 24; y < h; y += 34) {
-        ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(w, y);
-        ctx.stroke();
+    function updateSnackUI() {
+      const count = State.snacksUnlocked.filter(Boolean).length;
+      document.getElementById('bag-count-lbl').textContent = `${count}/4`;
+      document.getElementById('bonus-count-lbl').textContent = `${State.bonusCollected}/3`;
+      document.querySelectorAll('#hud-snack-slots .snack-slot').forEach((sl, idx) => sl.classList.toggle('filled', State.snacksUnlocked[idx]));
+      for (let i = 0; i < 4; i++) {
+        const chip = document.getElementById(`snack-chip-${i}`);
+        chip.classList.remove('unlocked', 'eaten');
+        if (State.snacksEaten && State.snacksUnlocked[i]) chip.classList.add('eaten');
+        else if (State.snacksUnlocked[i]) chip.classList.add('unlocked');
       }
-
-      if (zoneId === 'back') {
-        const boardX = w * 0.12;
-        const boardY = h * 0.14;
-        const boardW = w * 0.62;
-        const boardH = horizonY - boardY - 34;
-
-        ctx.fillStyle = '#94a3b8';
-        ctx.fillRect(boardX - 6, boardY - 6, boardW + 12, boardH + 12);
-        ctx.fillStyle = '#2d6a4f';
-        ctx.fillRect(boardX, boardY, boardW, boardH);
-
-        const isBoardFixed = state.completedQuests.includes(2);
-        ctx.save();
-        ctx.translate(boardX + boardW * 0.45, boardY + boardH * 0.55);
-        if (!isBoardFixed) ctx.rotate(-0.14);
-        ctx.fillStyle = '#16a34a';
-        ctx.beginPath();
-        ctx.moveTo(0, -36);
-        ctx.lineTo(-32, 32);
-        ctx.lineTo(32, 32);
-        ctx.closePath();
-        ctx.fill();
-        ctx.font = '20px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(isBoardFixed ? '⭐' : '💥', 0, -34);
-        ctx.restore();
-
-        ctx.fillStyle = '#b4692c';
-        ctx.fillRect(boardX - 10, horizonY - 34, boardW + 20, 34);
-
-        const cabX = w * 0.80;
-        const cabY = h * 0.18;
-        const cabW = 76;
-        const cabH = horizonY - cabY;
-        ctx.fillStyle = '#334155';
-        ctx.fillRect(cabX, cabY, cabW, cabH);
-        ctx.strokeStyle = '#94a3b8';
-        ctx.lineWidth = 3;
-        ctx.strokeRect(cabX, cabY, cabW, cabH);
-        ctx.fillStyle = '#22c55e';
-        for (let r = 0; r < 4; r++) {
-          ctx.fillRect(cabX + 12, cabY + 14 + r * 18, 52, 8);
-        }
-        ctx.fillStyle = '#0f172a';
-        ctx.font = 'bold 11px Jua, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('태블릿 충전함', cabX + cabW / 2, cabY - 6);
-
-      } else if (zoneId === 'hallway') {
-        const isHallFixed = state.completedQuests.includes(0) && state.completedQuests.includes(1);
-        ctx.fillStyle = isHallFixed ? 'rgba(255, 255, 255, 0.85)' : 'rgba(255, 255, 255, 0.25)';
-        ctx.beginPath();
-        ctx.moveTo(w * 0.48, horizonY);
-        ctx.lineTo(w * 0.52, horizonY);
-        ctx.lineTo(w * 0.68, h);
-        ctx.lineTo(w * 0.60, h);
-        ctx.closePath();
-        ctx.fill();
-
-        ctx.fillStyle = isHallFixed ? '#b45309' : '#c07a3e';
-        ctx.fillRect(w * 0.14, h * 0.14, w * 0.26, horizonY - h * 0.14);
-        ctx.strokeStyle = isHallFixed ? '#facc15' : '#451a03';
-        ctx.lineWidth = isHallFixed ? 4 : 2;
-        ctx.strokeRect(w * 0.14, h * 0.14, w * 0.26, horizonY - h * 0.14);
-
-        ctx.fillStyle = '#e0f2fe';
-        ctx.fillRect(w * 0.16, h * 0.17, w * 0.22, (horizonY - h * 0.14) * 0.45);
-        ctx.fillStyle = isHallFixed ? '#fef08a' : '#ffffff';
-        ctx.fillRect(w * 0.21, h * 0.30, 106, 22);
-        ctx.fillStyle = '#0f172a';
-        ctx.font = 'bold 11px Noto Sans KR, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(isHallFixed ? '🚪 교실 뒷편 입장 ➔' : '🔒 3-1 교실 뒷문', w * 0.21 + 53, h * 0.30 + 15);
-
-        const srX = w * 0.42;
-        const srY = h * 0.22;
-        const srW = 136;
-        const srH = horizonY - srY;
-        ctx.fillStyle = '#9c5a25';
-        ctx.fillRect(srX, srY, srW, srH);
-        ctx.strokeStyle = '#451a03';
-        ctx.lineWidth = 2.5;
-        ctx.strokeRect(srX, srY, srW, srH);
-
-        const sCols = 4, sRows = 4;
-        const scW = srW / sCols, scH = srH / sRows;
-        const rackItems = [
-          ['👟', '🥿', '👟', '👠'],
-          ['🎒', '👜', '', '👞'],
-          ['👟', '🎒', '', '👟'],
-          ['🥿', '🥿', '🧹', '🩴']
-        ];
-        ctx.font = '12px sans-serif';
-        ctx.textAlign = 'center';
-        for (let r = 0; r < sRows; r++) {
-          for (let c = 0; c < sCols; c++) {
-            const cx = srX + c * scW;
-            const cy = srY + r * scH;
-            ctx.fillStyle = '#6b3811';
-            ctx.fillRect(cx + 2, cy + 2, scW - 4, scH - 4);
-            if (rackItems[r][c]) {
-              ctx.fillText(rackItems[r][c], cx + scW / 2, cy + scH * 0.78);
-            }
-          }
-        }
-        ctx.fillStyle = '#0f172a';
-        ctx.font = 'bold 11px Jua, sans-serif';
-        ctx.fillText('3-1 신발장 · 선생님 신발', srX + srW / 2, srY - 6);
-
-        drawRainyWindow(ctx, w * 0.62, h * 0.14, 102, 82);
-        drawRainyWindow(ctx, w * 0.77, h * 0.14, 102, 82);
-
-      } else if (zoneId === 'desks') {
-        drawRainyWindow(ctx, w * 0.08, h * 0.13, 96, 76);
-        drawRainyWindow(ctx, w * 0.82, h * 0.13, 96, 76);
-
-        const isDesksFixed = state.completedQuests.includes(4) && state.completedQuests.includes(5);
-        const deskPositions = [
-          { x: 0.25, y: 0.56 }, { x: 0.37, y: 0.56 },
-          { x: 0.63, y: 0.56 }, { x: 0.75, y: 0.56 },
-          { x: 0.28, y: 0.75 }, { x: 0.40, y: 0.75 },
-          { x: 0.62, y: 0.75 }, { x: 0.74, y: 0.75 }
-        ];
-        deskPositions.forEach((d, idx) => {
-          const dx = w * d.x;
-          const dy = h * d.y;
-          ctx.save();
-          ctx.translate(dx, dy);
-          if (!isDesksFixed) ctx.rotate((idx % 2 === 0 ? 1 : -1) * 0.12);
-          ctx.fillStyle = '#f3d5b5';
-          ctx.strokeStyle = '#475569';
-          ctx.lineWidth = 2;
-          ctx.fillRect(-36, -17, 72, 34);
-          ctx.strokeRect(-36, -17, 72, 34);
-          ctx.fillStyle = '#84cc16';
-          ctx.fillRect(-32, 17, 64, 6);
-          if (isDesksFixed) {
-            ctx.font = '14px sans-serif';
-            ctx.textAlign = 'center';
-            ctx.fillText('🎁', 0, 5);
-          }
-          ctx.restore();
-        });
-
-      } else if (zoneId === 'front') {
-        const wbW = Math.min(w * 0.50, 440);
-        const wbH = horizonY * 0.52;
-        const wbX = w * 0.36;
-        const wbY = h * 0.15;
-
-        const tvX = w * 0.14;
-        const tvY = h * 0.16;
-        const isFrontFixed = state.completedQuests.includes(7);
-        ctx.fillStyle = '#1e293b';
-        ctx.fillRect(tvX, tvY, 108, 68);
-        ctx.fillStyle = isFrontFixed ? '#fef08a' : '#475569';
-        ctx.fillRect(tvX + 6, tvY + 6, 96, 56);
-        ctx.fillStyle = isFrontFixed ? '#1e3a8a' : '#f8fafc';
-        ctx.font = 'bold 12px Jua, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(isFrontFixed ? '✨ 대교초 3-1 ✨' : '⚡ 지지직 TV ⚡', tvX + 54, tvY + 38);
-        ctx.fillStyle = '#0f172a';
-        ctx.fillText('교실 앞 TV', tvX + 54, tvY - 6);
-
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(wbX, wbY, wbW, wbH);
-        ctx.strokeStyle = '#64748b';
-        ctx.lineWidth = 4;
-        ctx.strokeRect(wbX, wbY, wbW, wbH);
-
-        ctx.fillStyle = isFrontFixed ? '#facc15' : '#cbd5e1';
-        ctx.fillRect(wbX + wbW * 0.18, wbY + 14, wbW * 0.64, wbH * 0.48);
-        ctx.fillStyle = '#1e3a8a';
-        ctx.font = 'bold 14px Jua, sans-serif';
-        ctx.fillText(isFrontFixed ? '🎉 3학년 1반 교실 복구 완료! 🎉' : '몬스터 낙서로 얼룩진 칠판', wbX + wbW * 0.5, wbY + 14 + wbH * 0.3);
-      }
-
-      const tutorialDone = state.completedQuests.includes(0) && state.completedQuests.includes(1);
-      if (tutorialDone) {
-        const zoneOrder = ['hallway', 'back', 'desks', 'front'];
-        const curIdx = zoneOrder.indexOf(state.currentZone);
-        ctx.fillStyle = 'rgba(15, 23, 42, 0.84)';
-        ctx.beginPath();
-        if (curIdx > 0) ctx.roundRect(14, h * 0.48, 118, 34, 12);
-        if (curIdx < zoneOrder.length - 1) ctx.roundRect(w - 132, h * 0.48, 118, 34, 12);
-        ctx.fill();
-
-        ctx.fillStyle = '#fde047';
-        ctx.font = 'bold 12px Jua, sans-serif';
-        ctx.textAlign = 'center';
-        if (curIdx > 0) {
-          ctx.fillText(`◀ ${ZONES[zoneOrder[curIdx - 1]].shortName} 쪽으로`, 73, h * 0.48 + 21);
-        }
-        if (curIdx < zoneOrder.length - 1) {
-          ctx.fillText(`${ZONES[zoneOrder[curIdx + 1]].shortName} 쪽으로 ▶`, w - 73, h * 0.48 + 21);
-        }
-      }
+      document.getElementById('btn-eat-snacks').classList.toggle('ready', count > 0 && !State.snacksEaten);
+      document.getElementById('power-level-badge').textContent = `⚡ LV.${State.powerLevel}`;
     }
 
-    function gameLoop() {
-      if (!state.isGameRunning) return;
-      const w = gameCanvas.width;
-      const h = gameCanvas.height;
-      const p = state.player;
+    document.getElementById('btn-eat-snacks').addEventListener('click', () => {
+      const count = State.snacksUnlocked.filter(Boolean).length;
+      if (count === 0) return;
+      SoundFX.powerUp(); State.snacksEaten = true; State.powerLevel = 1 + count + State.bonusCollected;
+      updateSnackUI(); showToast(`🔥 간식을 먹고 LV.${State.powerLevel} 파워업 완료!`);
+    });
 
-      // 가속 없는 일정한 속도의 이동
-      let vx = state.joyVec.x;
-      let vy = state.joyVec.y;
-      if (state.keys['ArrowLeft'] || state.keys['KeyA']) vx = -1;
-      if (state.keys['ArrowRight'] || state.keys['KeyD']) vx = 1;
-      if (state.keys['ArrowUp'] || state.keys['KeyW']) vy = -1;
-      if (state.keys['ArrowDown'] || state.keys['KeyS']) vy = 1;
+    /* JOYSTICK (CONSTANT SLOW SPEED) */
+    const joyZone = document.getElementById('joystick-zone'), joyKnob = document.getElementById('joystick-knob');
+    let joyActive = false;
+    function handleJoyMove(clientX, clientY) {
+      const rect = joyZone.getBoundingClientRect();
+      const dx = clientX - (rect.left + rect.width / 2), dy = clientY - (rect.top + rect.height / 2);
+      const dist = Math.hypot(dx, dy), maxR = rect.width / 2 - 22;
+      if (dist < 6) { State.input.joyX = 0; State.input.joyY = 0; joyKnob.style.transform = 'translate(-50%, -50%)'; return; }
+      const nx = dx / dist, ny = dy / dist, clamped = Math.min(dist, maxR);
+      joyKnob.style.transform = `translate(calc(-50% + ${nx * clamped}px), calc(-50% + ${ny * clamped}px))`;
+      State.input.joyX = nx; State.input.joyY = ny;
+    }
+    joyZone.addEventListener('pointerdown', (e) => { joyActive = true; joyZone.setPointerCapture(e.pointerId); handleJoyMove(e.clientX, e.clientY); });
+    joyZone.addEventListener('pointermove', (e) => { if (joyActive) handleJoyMove(e.clientX, e.clientY); });
+    const resetJoy = () => { joyActive = false; State.input.joyX = 0; State.input.joyY = 0; joyKnob.style.transform = 'translate(-50%, -50%)'; };
+    joyZone.addEventListener('pointerup', resetJoy); joyZone.addEventListener('pointercancel', resetJoy);
 
-      const mag = Math.hypot(vx, vy);
-      if (mag > 0) {
-        const speedX = 0.0038;
-        const speedY = 0.0052;
-        const nx = vx / mag;
-        const ny = vy / mag;
-        p.x += nx * speedX;
-        p.y += ny * speedY;
-        if (Math.abs(nx) > 0.1) p.facing = nx > 0 ? 'right' : 'left';
-      }
+    window.addEventListener('keydown', (e) => {
+      State.input.keys[e.code] = true;
+      if (!State.gameRunning || document.getElementById('quiz-modal').classList.contains('active')) return;
+      if (e.code === 'Space') { e.preventDefault(); triggerJump(); }
+      else if (e.code === 'KeyE' || e.code === 'Enter') triggerInteract();
+    });
+    window.addEventListener('keyup', (e) => { State.input.keys[e.code] = false; });
 
-      p.y = Math.max(0.45, Math.min(0.92, p.y));
+    function triggerJump() { if (State.player.z === 0) { State.player.vz = 11.5; SoundFX.jump(); } }
+    document.getElementById('btn-jump').addEventListener('click', triggerJump);
+    document.getElementById('btn-interact').addEventListener('click', triggerInteract);
 
-      // 점프 물리
-      if (p.z > 0 || p.vz !== 0) {
-        p.z += p.vz;
-        p.vz -= 0.72;
-        if (p.jumpCount >= 2) p.flipAngle += 0.35;
-        if (p.z <= 0) {
-          p.z = 0;
-          p.vz = 0;
-          p.jumpCount = 0;
-          p.flipAngle = 0;
-        }
-      }
+    function triggerInteract() {
+      if (!State.gameRunning) return;
+      const zone = ZONES[State.currentZone], p = State.player;
+      const bonus = BONUS_CANDIES.find(b => b.zone === State.currentZone && !b.collected);
+      if (bonus && Math.hypot(p.x - bonus.x, p.y - (bonus.y + 85)) < 95) { openQuizModal(bonus, true); return; }
 
-      // 구역 전환 및 튜토리얼 관문
-      const tutorialDone = state.completedQuests.includes(0) && state.completedQuests.includes(1);
-      const zoneOrder = ['hallway', 'back', 'desks', 'front'];
-      const curIdx = zoneOrder.indexOf(state.currentZone);
-
-      if (state.currentZone === 'hallway' && tutorialDone && p.x >= 0.14 && p.x <= 0.40 && p.y <= 0.51) {
-        changeZone('back');
-        p.x = 0.15;
-        p.y = 0.72;
-        requestAnimationFrame(gameLoop);
+      if (Math.hypot(p.x - zone.npc.x, p.y - zone.npc.y) < 110) {
+        const nextId = zone.npc.quizIds.find(id => !State.solvedQuizIds.has(id));
+        if (nextId) openQuizModal(MAIN_QUIZZES.find(q => q.id === nextId), false);
+        else showToast('이 구역의 문제를 모두 해결했습니다! 문으로 이동하세요.');
         return;
       }
-
-      if (p.x < 0.05) {
-        if (tutorialDone && curIdx > 0) {
-          changeZone(zoneOrder[curIdx - 1]);
-          p.x = 0.88;
-        } else {
-          p.x = 0.05;
-        }
-      } else if (p.x > 0.95) {
-        if (tutorialDone && curIdx < zoneOrder.length - 1) {
-          changeZone(zoneOrder[curIdx + 1]);
-          p.x = 0.12;
-        } else {
-          if (!tutorialDone && curIdx === 0) {
-            showToast('🔒 복도 기초 개념 튜토리얼 2문제를 먼저 해결해야 교실 뒷문이 열립니다!');
-          }
-          p.x = 0.95;
-        }
+      if (zone.exitDoor && Math.hypot(p.x - zone.exitDoor.x, p.y - zone.exitDoor.y) < 110) {
+        switchZone(zone.exitDoor.targetZone); return;
       }
+      showToast('몬스터나 문, 또는 숨겨진 사탕 가까이에서 조사 버튼을 누르세요!');
+    }
 
-      // 숨겨진 사탕 점프 획득 충돌
-      const zoneBonuses = BONUS_CANDIES.filter(b => b.zone === state.currentZone && !state.collectedBonuses.includes(b.id));
-      if (p.z > 24 && document.getElementById('quiz-modal').classList.contains('hidden')) {
-        zoneBonuses.forEach(b => {
-          const dist = Math.hypot(p.x * w - b.x * w, (p.y * h - p.z) - b.y * h);
-          if (dist < 64) {
-            p.vz = 0;
-            openBonusCandyQuiz(b.id);
-          }
+    /* 6. QUIZ MODAL */
+    function openQuizModal(quiz, isBonus) {
+      SoundFX.click(); State.activeQuiz = quiz; State.isBonusQuiz = isBonus;
+      const catBadge = document.getElementById('quiz-cat-badge');
+      catBadge.textContent = quiz.category; catBadge.classList.toggle('bonus', isBonus);
+      document.getElementById('quiz-reward-badge').textContent = `🎁 보상: ${quiz.rewardName}`;
+      document.getElementById('quiz-monster-emoji').textContent = quiz.monsterEmoji;
+      document.getElementById('quiz-monster-line').textContent = `[${quiz.monsterName}] "${quiz.monsterLine}"`;
+      document.getElementById('quiz-question-text').innerHTML = quiz.question;
+      document.getElementById('quiz-visual-box').innerHTML = quiz.visualHTML;
+
+      const ansArea = document.getElementById('quiz-answer-area');
+      const fb = document.getElementById('quiz-feedback');
+      fb.className = 'quiz-feedback'; fb.textContent = ''; ansArea.innerHTML = '';
+
+      if (quiz.type === 'choice') {
+        const grid = document.createElement('div'); grid.className = 'quiz-options-grid';
+        quiz.options.forEach((optText, idx) => {
+          const btn = document.createElement('button'); btn.className = 'quiz-opt-btn'; btn.innerHTML = optText;
+          btn.addEventListener('click', () => handleAnswerSubmit(idx === quiz.answerIdx, btn));
+          grid.appendChild(btn);
+        });
+        ansArea.appendChild(grid);
+      } else if (quiz.type === 'dual_input') {
+        ansArea.innerHTML = `<div class="quiz-input-row"><input type="number" id="q-in-0" class="quiz-num-input" /><span style="font-weight:900;">${quiz.labels[0]}</span><input type="number" id="q-in-1" class="quiz-num-input" /><span style="font-weight:900;">${quiz.labels[1]}</span><button class="action-btn" style="width:auto; padding:10px 20px; font-size:18px;" id="q-submit-dual">정답 확인</button></div>`;
+        document.getElementById('q-submit-dual').addEventListener('click', () => {
+          const v0 = parseInt(document.getElementById('q-in-0').value, 10), v1 = parseInt(document.getElementById('q-in-1').value, 10);
+          handleAnswerSubmit(v0 === quiz.answers[0] && v1 === quiz.answers[1], null);
+        });
+      } else if (quiz.type === 'single_input') {
+        ansArea.innerHTML = `<div class="quiz-input-row"><input type="number" id="q-in-single" class="quiz-num-input" /><span style="font-weight:900;">${quiz.label}</span><button class="action-btn" style="width:auto; padding:10px 20px; font-size:18px;" id="q-submit-single">정답 확인</button></div>`;
+        document.getElementById('q-submit-single').addEventListener('click', () => {
+          const v = parseInt(document.getElementById('q-in-single').value, 10);
+          handleAnswerSubmit(v === quiz.answer, null);
         });
       }
+      document.getElementById('quiz-modal').classList.add('active');
+    }
 
-      gCtx.clearRect(0, 0, w, h);
-      drawClassroomEnvironment(gCtx, w, h, state.currentZone);
-
-      // 숨겨진 보너스 사탕 그리기
-      zoneBonuses.forEach(b => {
-        const bx = b.x * w;
-        const by = b.y * h + Math.sin(Date.now() / 260) * 6;
-        gCtx.fillStyle = 'rgba(244, 114, 182, 0.35)';
-        gCtx.beginPath();
-        gCtx.arc(bx, by, 24, 0, Math.PI * 2);
-        gCtx.fill();
-
-        gCtx.font = '26px sans-serif';
-        gCtx.textAlign = 'center';
-        gCtx.fillText('🍬', bx, by + 9);
-
-        gCtx.fillStyle = 'rgba(15, 23, 42, 0.85)';
-        gCtx.beginPath();
-        gCtx.roundRect(bx - 52, by - 36, 104, 19, 8);
-        gCtx.fill();
-        gCtx.fillStyle = '#f9a8d4';
-        gCtx.font = 'bold 10px Jua, sans-serif';
-        gCtx.fillText('점프로 숨은 사탕!', bx, by - 23);
-      });
-
-      // 구역 내 몬스터 NPC 그리기
-      const zoneQuests = QUESTS.filter(q => q.zone === state.currentZone);
-      zoneQuests.forEach(q => {
-        const qx = q.x * w;
-        const qy = q.y * h;
-        const isDone = state.completedQuests.includes(q.id);
-        const isGuideTarget = state.guideTargetQuestId === q.id && !isDone;
-
-        gCtx.fillStyle = 'rgba(0,0,0,0.28)';
-        gCtx.beginPath();
-        gCtx.ellipse(qx, qy + 24, 22, 8, 0, 0, Math.PI * 2);
-        gCtx.fill();
-
-        gCtx.font = '42px sans-serif';
-        gCtx.textAlign = 'center';
-        gCtx.fillText(isDone ? '✨' : q.monsterEmoji, qx, qy + 12);
-
-        gCtx.fillStyle = isDone ? 'rgba(6, 95, 70, 0.9)' : 'rgba(15, 23, 42, 0.9)';
-        gCtx.beginPath();
-        gCtx.roundRect(qx - 68, qy - 44, 136, 22, 8);
-        gCtx.fill();
-        gCtx.fillStyle = isDone ? '#6ee7b7' : '#fde047';
-        gCtx.font = 'bold 11px Jua, sans-serif';
-        gCtx.fillText(isDone ? `✅ ${q.damagedItem}` : q.monsterName, qx, qy - 29);
-
-        if (isGuideTarget) {
-          const starY = qy - 58 + Math.sin(Date.now() / 220) * 5;
-          gCtx.font = '20px sans-serif';
-          gCtx.fillText('⭐', qx, starY);
-        }
-      });
-
-      // 플레이어 캐릭터 그리기
-      const px = p.x * w;
-      const py = p.y * h;
-      gCtx.fillStyle = 'rgba(0,0,0,0.32)';
-      gCtx.beginPath();
-      gCtx.ellipse(px, py + 24, 20, 7, 0, 0, Math.PI * 2);
-      gCtx.fill();
-
-      gCtx.save();
-      gCtx.translate(px, py - p.z);
-      if (p.flipAngle > 0) gCtx.rotate(p.flipAngle);
-
-      if (state.eatenSnacks.length > 0 || state.collectedBonuses.length > 0) {
-        gCtx.fillStyle = 'rgba(250, 204, 21, 0.35)';
-        gCtx.beginPath();
-        gCtx.arc(0, 0, 28, 0, Math.PI * 2);
-        gCtx.fill();
+    function handleAnswerSubmit(isCorrect, clickedBtn) {
+      const quiz = State.activeQuiz, fb = document.getElementById('quiz-feedback');
+      State.totalAttempts++;
+      if (isCorrect) {
+        State.correctAttempts++; SoundFX.correct();
+        if (clickedBtn) clickedBtn.classList.add('correct');
+        fb.className = 'quiz-feedback show ok'; fb.innerHTML = `⭕ 정답입니다! ${quiz.explanation}`;
+        setTimeout(() => { document.getElementById('quiz-modal').classList.remove('active'); onQuizSolved(quiz, State.isBonusQuiz); }, 1150);
+      } else {
+        SoundFX.wrong();
+        if (clickedBtn) clickedBtn.classList.add('wrong');
+        fb.className = 'quiz-feedback show err'; fb.textContent = '❌ 아쉬워요! 다시 한 번 계산해 보세요.';
+        if (!State.wrongNotes.includes(quiz.question)) State.wrongNotes.push(`${quiz.question} ➔ 해설: ${quiz.explanation}`);
       }
+    }
 
-      gCtx.fillStyle = '#1c1917';
-      gCtx.fillRect(-13, -24, 26, 10);
-      gCtx.fillStyle = '#fed7aa';
-      gCtx.fillRect(-11, -16, 22, 14);
-      gCtx.fillStyle = '#0f172a';
-      gCtx.fillRect(-7, -11, 3, 4);
-      gCtx.fillRect(4, -11, 3, 4);
-      gCtx.fillStyle = state.avatarColor;
-      gCtx.fillRect(-12, -2, 24, 15);
-      gCtx.fillStyle = '#1e3a8a';
-      gCtx.fillRect(-10, 13, 8, 9);
-      gCtx.fillRect(2, 13, 8, 9);
-      gCtx.restore();
+    function onQuizSolved(quiz, isBonus) {
+      if (isBonus) {
+        quiz.collected = true; State.bonusCollected++; State.powerLevel++;
+        updateSnackUI(); updateQuestSidebar();
+        showToast(`🍬 숨겨진 사탕 획득! 파워 레벨 UP (LV.${State.powerLevel})`);
+        return;
+      }
+      State.solvedQuizIds.add(quiz.id);
+      const zone = ZONES[quiz.zone];
+      if (zone.npc.quizIds.every(id => State.solvedQuizIds.has(id))) {
+        State.snacksUnlocked[quiz.snackIdx] = true; updateSnackUI();
+        if (quiz.zone < 3) {
+          State.unlockedZone = Math.max(State.unlockedZone, quiz.zone + 1);
+          updateQuestSidebar();
+          showToast(`🎁 [${quiz.rewardName}] 획득! 다음 구역 문이 열렸습니다!`);
+        } else {
+          finishGame();
+        }
+      } else {
+        showToast('첫 번째 문제 통과! 이어서 두 번째 문제를 해결하세요!');
+        const nextId = zone.npc.quizIds.find(id => !State.solvedQuizIds.has(id));
+        if (nextId) setTimeout(() => openQuizModal(MAIN_QUIZZES.find(q => q.id === nextId), false), 450);
+      }
+    }
 
-      const tagLabel = `${state.studentNumber}번 ${state.nickname}`;
-      gCtx.font = 'bold 12px Jua, sans-serif';
-      const tagW = gCtx.measureText(tagLabel).width + 16;
-      gCtx.fillStyle = '#facc15';
-      gCtx.strokeStyle = '#0f172a';
-      gCtx.lineWidth = 2.5;
-      gCtx.beginPath();
-      gCtx.roundRect(px - tagW / 2, py - p.z - 52, tagW, 21, 8);
-      gCtx.fill();
-      gCtx.stroke();
-      gCtx.fillStyle = '#0f172a';
-      gCtx.textAlign = 'center';
-      gCtx.fillText(tagLabel, px, py - p.z - 37);
+    /* 7. RENDER LOOP */
+    const gameCanvas = document.getElementById('game-canvas'), gctx = gameCanvas.getContext('2d');
+    const miniCanvas = document.getElementById('minimap-canvas'), mctx = miniCanvas.getContext('2d');
 
+    function gameLoop() {
+      if (!State.gameRunning) return;
+      if (gameCanvas.width !== window.innerWidth || gameCanvas.height !== window.innerHeight) {
+        gameCanvas.width = window.innerWidth; gameCanvas.height = window.innerHeight;
+      }
+      updatePhysics(); renderWorld(); renderMinimap();
       requestAnimationFrame(gameLoop);
     }
 
-    window.addEventListener('keydown', (e) => {
-      state.keys[e.code] = true;
-      if (!state.isGameRunning) return;
-      if (!document.getElementById('quiz-modal').classList.contains('hidden')) return;
-      if (e.code === 'Space') {
-        e.preventDefault();
-        triggerJump();
-      } else if (e.code === 'KeyE') {
-        triggerInteract();
+    function updatePhysics() {
+      if (document.getElementById('quiz-modal').classList.contains('active')) return;
+      const p = State.player;
+      let mx = State.input.joyX, my = State.input.joyY;
+      if (State.input.keys['ArrowLeft'] || State.input.keys['KeyA']) mx = -1;
+      if (State.input.keys['ArrowRight'] || State.input.keys['KeyD']) mx = 1;
+      if (State.input.keys['ArrowUp'] || State.input.keys['KeyW']) my = -1;
+      if (State.input.keys['ArrowDown'] || State.input.keys['KeyS']) my = 1;
+      const len = Math.hypot(mx, my);
+      if (len > 0) {
+        const SPEED = 2.5;
+        p.x += (mx / len) * SPEED; p.y += (my / len) * SPEED;
       }
-    });
-
-    window.addEventListener('keyup', (e) => {
-      state.keys[e.code] = false;
-    });
-
-    (function setupJoystick() {
-      const zone = document.getElementById('joystick-zone');
-      const knob = document.getElementById('joystick-knob');
-      let dragging = false;
-
-      function updateKnob(clientX, clientY) {
-        const rect = zone.getBoundingClientRect();
-        const cx = rect.left + rect.width / 2;
-        const cy = rect.top + rect.height / 2;
-        const maxR = rect.width * 0.36;
-        let dx = clientX - cx;
-        let dy = clientY - cy;
-        const dist = Math.hypot(dx, dy);
-
-        if (dist < 6) {
-          knob.style.transform = 'translate(0px, 0px)';
-          state.joyVec.x = 0;
-          state.joyVec.y = 0;
-          return;
-        }
-
-        const nx = dx / dist;
-        const ny = dy / dist;
-        const visualR = Math.min(dist, maxR);
-        knob.style.transform = `translate(${nx * visualR}px, ${ny * visualR}px)`;
-        state.joyVec.x = nx;
-        state.joyVec.y = ny;
+      p.x = Math.max(55, Math.min(WORLD_W - 55, p.x));
+      p.y = Math.max(210, Math.min(WORLD_H - 45, p.y));
+      if (p.z > 0 || p.vz !== 0) {
+        p.z += p.vz; p.vz -= 0.65;
+        if (p.z <= 0) { p.z = 0; p.vz = 0; }
       }
-
-      function resetKnob() {
-        dragging = false;
-        knob.style.transform = 'translate(0px, 0px)';
-        state.joyVec.x = 0;
-        state.joyVec.y = 0;
-      }
-
-      zone.addEventListener('mousedown', (e) => { dragging = true; updateKnob(e.clientX, e.clientY); });
-      window.addEventListener('mousemove', (e) => { if (dragging) updateKnob(e.clientX, e.clientY); });
-      window.addEventListener('mouseup', () => { if (dragging) resetKnob(); });
-
-      zone.addEventListener('touchstart', (e) => {
-        e.preventDefault();
-        dragging = true;
-        updateKnob(e.touches[0].clientX, e.touches[0].clientY);
-      }, { passive: false });
-
-      zone.addEventListener('touchmove', (e) => {
-        e.preventDefault();
-        if (!dragging) return;
-        updateKnob(e.touches[0].clientX, e.touches[0].clientY);
-      }, { passive: false });
-
-      zone.addEventListener('touchend', resetKnob);
-      zone.addEventListener('touchcancel', resetKnob);
-    })();
-
-    function triggerJump() {
-      const p = state.player;
-      if (p.jumpCount < 2) {
-        SoundFX.jump();
-        p.vz = p.jumpCount === 0 ? 11.5 : 10.5;
-        p.jumpCount++;
+      const bonus = BONUS_CANDIES.find(b => b.zone === State.currentZone && !b.collected);
+      if (bonus && p.z > 26 && Math.hypot(p.x - bonus.x, p.y - (bonus.y + 90)) < 64) {
+        p.vz = 0; openQuizModal(bonus, true);
       }
     }
 
-    function triggerInteract() {
-      SoundFX.click();
-      const w = gameCanvas.width;
-      const h = gameCanvas.height;
-      const zoneQuests = QUESTS.filter(q => q.zone === state.currentZone);
+    function renderWorld() {
+      const W = gameCanvas.width, H = gameCanvas.height, zone = ZONES[State.currentZone];
+      gctx.clearRect(0, 0, W, H); gctx.fillStyle = '#141829'; gctx.fillRect(0, 0, W, H);
+      const scale = Math.min(W / WORLD_W, H / WORLD_H);
+      gctx.save(); gctx.translate((W - WORLD_W * scale) / 2, (H - WORLD_H * scale) / 2); gctx.scale(scale, scale);
 
-      let closest = null;
-      let minDist = Infinity;
+      gctx.fillStyle = zone.wallColor; gctx.fillRect(0, 0, WORLD_W, 200);
+      gctx.fillStyle = zone.floorColor; gctx.fillRect(0, 200, WORLD_W, WORLD_H - 200);
 
-      zoneQuests.forEach(q => {
-        const d = Math.hypot(state.player.x * w - q.x * w, state.player.y * h - q.y * h);
-        if (d < minDist) {
-          minDist = d;
-          closest = q;
-        }
-      });
-
-      if (closest && minDist < 120) {
-        openQuestQuiz(closest.id);
-      } else {
-        showToast('💡 몬스터 가까이 다가가서 [조사/수리]를 누르거나, 숨은 사탕 아래에서 [점프]하세요!');
-      }
-    }
-
-    /* ============================================================================
-       10. 수학 퀴즈 및 보너스 사탕 퀴즈 모달
-       ============================================================================ */
-    function getVisualSVG(type) {
-      if (type === 'beaker_read') {
-        return `
-          <div class="bg-sky-50 border-2 border-sky-300 rounded-2xl px-6 py-3 flex items-center gap-4">
-            <svg width="64" height="74" viewBox="0 0 70 80">
-              <rect x="15" y="10" width="40" height="62" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
-              <rect x="17" y="34" width="36" height="36" fill="#38bdf8" opacity="0.75"/>
-            </svg>
-            <div class="font-game text-2xl sm:text-3xl text-blue-900 bg-white px-4 py-2 rounded-xl border-2 border-blue-400">
-              2 L 400 mL
-            </div>
-          </div>
-        `;
-      }
-      if (type === 'scale_1400') {
-        return `
-          <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3 flex flex-col items-center">
-            <svg width="150" height="115" viewBox="0 0 160 125">
-              <path d="M50 22 L110 22 L102 38 L58 38 Z" fill="#f59e0b" stroke="#78350f" stroke-width="2"/>
-              <rect x="76" y="38" width="8" height="12" fill="#64748b"/>
-              <circle cx="80" cy="82" r="38" fill="#ffffff" stroke="#16a34a" stroke-width="5"/>
-              <text x="80" y="56" text-anchor="middle" font-size="9" font-weight="bold">0</text>
-              <text x="108" y="85" text-anchor="middle" font-size="9" font-weight="bold">1kg</text>
-              <text x="80" y="112" text-anchor="middle" font-size="9" font-weight="bold">2kg</text>
-              <line x1="80" y1="82" x2="99" y2="104" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>
-              <circle cx="80" cy="82" r="4" fill="#1e293b"/>
-            </svg>
-            <span class="text-xs font-bold text-amber-900">1 kg 눈금에서 오른쪽으로 4칸 더 갔어요!</span>
-          </div>
-        `;
-      }
-      if (type === 'juice_bottles') {
-        return `
-          <div class="flex items-center gap-3 bg-purple-50 border-2 border-purple-200 rounded-2xl px-4 py-2.5 text-sm font-bold">
-            <div class="bg-white p-2 rounded-xl border border-purple-300 text-center">
-              <div class="text-purple-900">블루베리주스</div>
-              <div class="font-game text-base text-blue-700">3 L 300 mL</div>
-            </div>
-            <span class="font-game text-2xl text-slate-700">+</span>
-            <div class="bg-white p-2 rounded-xl border border-pink-300 text-center">
-              <div class="text-pink-900">딸기주스</div>
-              <div class="font-game text-base text-pink-700">5 L 200 mL</div>
-            </div>
-          </div>
-        `;
-      }
-      if (type === 'balance_scale') {
-        return `
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full">
-            <div class="bg-amber-50 border-2 border-amber-300 rounded-xl p-2 text-center text-xs font-bold">
-              (가) 자두 2개 = 귤 3개
-            </div>
-            <div class="bg-emerald-50 border-2 border-emerald-300 rounded-xl p-2 text-center text-xs font-bold">
-              (나) 귤 3개 = 방울토마토 5개
-            </div>
-          </div>
-        `;
-      }
-      return '';
-    }
-
-    function openQuestQuiz(questId) {
-      const q = QUESTS.find(item => item.id === questId);
-      if (!q) return;
-
-      if (state.completedQuests.includes(q.id)) {
-        showToast(`✅ 이미 해결하여 [${q.damagedItem}] 수리를 마쳤습니다!`);
-        return;
+      if (zone.id === 0) {
+        gctx.fillStyle = '#a47148'; gctx.fillRect(215, 130, 80, 72);
+        gctx.fillStyle = '#252b42'; gctx.font = 'bold 11px sans-serif'; gctx.textAlign = 'center';
+        gctx.fillText('3-1 신발장', 255, 124);
+      } else if (zone.id === 1) {
+        gctx.fillStyle = '#495057'; gctx.fillRect(715, 130, 70, 72);
+        gctx.fillStyle = '#252b42'; gctx.font = 'bold 11px sans-serif'; gctx.textAlign = 'center';
+        gctx.fillText('태블릿 충전함', 750, 124);
+      } else if (zone.id === 3) {
+        gctx.fillStyle = '#1e2235'; gctx.fillRect(700, 115, 85, 55);
+        gctx.fillStyle = '#ffd43b'; gctx.font = 'bold 11px sans-serif'; gctx.textAlign = 'center';
+        gctx.fillText('교실 TV', 742, 146);
       }
 
-      if (q.isBoss && state.completedQuests.length < 7) {
-        showToast('🔒 먼저 다른 구역의 간식 7개를 모두 모은 뒤 교실 앞 보스에게 도전하세요!');
-        return;
+      const bonus = BONUS_CANDIES.find(b => b.zone === State.currentZone && !b.collected);
+      if (bonus) {
+        gctx.font = '28px sans-serif'; gctx.textAlign = 'center';
+        gctx.fillText(bonus.icon, bonus.x, bonus.y + Math.sin(Date.now() / 260) * 5);
       }
 
-      state.activeQuestId = q.id;
-      state.activeBonusId = null;
-
-      const modal = document.getElementById('quiz-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-
-      document.getElementById('quiz-badge').textContent = q.stepLabel;
-      document.getElementById('quiz-zone-label').textContent = ZONES[q.zone].name;
-      document.getElementById('quiz-monster-avatar').textContent = q.monsterEmoji;
-      document.getElementById('quiz-monster-name').textContent = `${q.monsterName} · [${q.damagedItem}]`;
-      document.getElementById('quiz-monster-quote').textContent = q.monsterQuote;
-      document.getElementById('quiz-unit-tag').textContent = '초등 3학년 수학 · 들이와 무게';
-      document.getElementById('quiz-reward-preview').textContent = `🎁 보상: ${q.snackEmoji} ${q.snackName}`;
-      document.getElementById('quiz-question-text').innerHTML = formatMathHTML(q.question);
-      document.getElementById('quiz-visual-box').innerHTML = getVisualSVG(q.visualType);
-
-      const fb = document.getElementById('quiz-feedback');
-      fb.classList.add('hidden');
-
-      const optsContainer = document.getElementById('quiz-options-container');
-      optsContainer.innerHTML = '';
-
-      q.options.forEach((optText, idx) => {
-        const btn = document.createElement('button');
-        btn.className = 'bg-slate-50 hover:bg-amber-100 border-3 border-slate-800 rounded-2xl px-4 py-3 text-left font-bold text-sm sm:text-base text-slate-900 shadow-xs active:translate-y-0.5 transition cursor-pointer';
-        btn.innerHTML = formatMathHTML(optText);
-        btn.onclick = () => checkAnswer(idx, btn, q, false);
-        optsContainer.appendChild(btn);
-      });
-    }
-
-    function openBonusCandyQuiz(bonusId) {
-      const b = BONUS_CANDIES.find(item => item.id === bonusId);
-      if (!b || state.collectedBonuses.includes(b.id)) return;
-
-      SoundFX.powerUp();
-      state.activeBonusId = b.id;
-      state.activeQuestId = null;
-
-      const modal = document.getElementById('quiz-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-
-      document.getElementById('quiz-badge').textContent = '🍬 숨겨진 사탕 보너스!';
-      document.getElementById('quiz-zone-label').textContent = b.landmarkLabel;
-      document.getElementById('quiz-monster-avatar').textContent = b.monsterEmoji;
-      document.getElementById('quiz-monster-name').textContent = b.monsterName;
-      document.getElementById('quiz-monster-quote').textContent = b.monsterQuote;
-      document.getElementById('quiz-unit-tag').textContent = b.category;
-      document.getElementById('quiz-reward-preview').textContent = '🎁 보상: 보너스 사탕 +300점';
-      document.getElementById('quiz-question-text').innerHTML = formatMathHTML(b.question);
-      document.getElementById('quiz-visual-box').innerHTML = '';
-
-      const fb = document.getElementById('quiz-feedback');
-      fb.classList.add('hidden');
-
-      const optsContainer = document.getElementById('quiz-options-container');
-      optsContainer.innerHTML = '';
-
-      b.options.forEach((optText, idx) => {
-        const btn = document.createElement('button');
-        btn.className = 'bg-pink-50 hover:bg-pink-100 border-3 border-slate-800 rounded-2xl px-4 py-3 text-left font-bold text-sm sm:text-base text-slate-900 shadow-xs active:translate-y-0.5 transition cursor-pointer';
-        btn.innerHTML = formatMathHTML(optText);
-        btn.onclick = () => checkAnswer(idx, btn, b, true);
-        optsContainer.appendChild(btn);
-      });
-    }
-
-    function closeQuizModal() {
-      SoundFX.click();
-      const modal = document.getElementById('quiz-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      state.activeQuestId = null;
-      state.activeBonusId = null;
-    }
-
-    function checkAnswer(selectedIdx, clickedBtn, itemObj, isBonus) {
-      state.totalAttempts++;
-      const fb = document.getElementById('quiz-feedback');
-
-      if (selectedIdx === itemObj.answerIndex) {
-        SoundFX.correct();
-        state.correctAttempts++;
-        document.querySelectorAll('#quiz-options-container button').forEach(b => b.disabled = true);
-        clickedBtn.classList.add('bg-emerald-300', 'border-emerald-800');
-
-        if (isBonus) {
-          if (!state.collectedBonuses.includes(itemObj.id)) {
-            state.collectedBonuses.push(itemObj.id);
-          }
-          fb.className = 'rounded-2xl p-4 text-sm font-bold border-2 bg-pink-100 border-pink-600 text-pink-950 block';
-          fb.innerHTML = `
-            <div class="text-base font-game text-pink-800 mb-1">🍬 보너스 사탕 획득 성공! (+300점 & 파워업!)</div>
-            <p class="font-medium mb-3">${formatMathHTML(itemObj.explanation)}</p>
-            <button onclick="onBonusCleared()" class="w-full bg-pink-500 hover:bg-pink-400 text-white font-game text-lg py-2.5 rounded-xl btn-3d cursor-pointer">
-              보너스 사탕 챙기고 계속 탐험하기 →
-            </button>
-          `;
-        } else {
-          if (!state.completedQuests.includes(itemObj.id)) {
-            state.completedQuests.push(itemObj.id);
-          }
-          const nextQ = QUESTS.find(q => !state.completedQuests.includes(q.id));
-          if (nextQ) state.guideTargetQuestId = nextQ.id;
-
-          fb.className = 'rounded-2xl p-4 text-sm font-bold border-2 bg-emerald-100 border-emerald-600 text-emerald-950 block';
-          fb.innerHTML = `
-            <div class="text-base font-game text-emerald-800 mb-1">🎉 정답입니다! [${itemObj.snackEmoji} ${itemObj.snackName}] 획득!</div>
-            <p class="font-medium mb-3">${formatMathHTML(itemObj.explanation)}</p>
-            <button onclick="onQuestCleared(${itemObj.id})" class="w-full bg-emerald-500 hover:bg-emerald-400 text-white font-game text-lg py-2.5 rounded-xl btn-3d cursor-pointer">
-              ${itemObj.isBoss ? '🎊 교실 복구 엔딩 크레딧 보기!' : '간식 가방에 넣고 계속 수리하기 →'}
-            </button>
-          `;
-        }
-      } else {
-        SoundFX.wrong();
-        const card = document.getElementById('quiz-card');
-        card.classList.remove('animate-shake');
-        void card.offsetWidth;
-        card.classList.add('animate-shake');
-
-        clickedBtn.classList.add('bg-red-200', 'border-red-600');
-        clickedBtn.disabled = true;
-
-        if (!state.wrongRecords.some(r => r.id === itemObj.id)) {
-          state.wrongRecords.push({
-            id: itemObj.id,
-            question: itemObj.question,
-            wrongChoice: itemObj.options[selectedIdx],
-            correctChoice: itemObj.options[itemObj.answerIndex],
-            explanation: itemObj.explanation
-          });
-        }
-
-        fb.className = 'rounded-2xl p-3.5 text-sm font-bold border-2 bg-red-100 border-red-500 text-red-900 block';
-        fb.innerHTML = `❌ 아쉬워요! 다시 한 번 차근차근 계산해 보세요.`;
+      if (zone.exitDoor) {
+        const d = zone.exitDoor, unlocked = State.unlockedZone > zone.id;
+        gctx.fillStyle = unlocked ? '#40c057' : '#868e96';
+        gctx.fillRect(d.x - 28, d.y - 68, 56, 76);
+        gctx.fillStyle = '#fff'; gctx.font = 'bold 12px "Jua"'; gctx.textAlign = 'center';
+        gctx.fillText(unlocked ? '입장 ➔' : '잠김 🔒', d.x, d.y - 28);
       }
-    }
 
-    function onBonusCleared() {
-      SoundFX.click();
-      closeQuizModal();
-      updateTopHUD();
-      showToast('🍬 숨겨진 사탕 보너스를 획득해 파워 레벨이 올랐습니다!');
-    }
-
-    function onQuestCleared(questId) {
-      SoundFX.click();
-      closeQuizModal();
-      renderFlowchart();
-      renderMinimap();
-      renderSnackInventory();
-      updateTopHUD();
-
-      if (questId === 1) {
-        showToast('🎊 복도 기초 튜토리얼 완료! 뒷문 쪽으로 걸어가 교실 뒷편(2단계)으로 입장하세요!');
-      } else if (questId === 7) {
-        finishGameVictory();
-      } else {
-        showToast('🍩 간식을 획득했습니다! 오른쪽 간식 가방에서 간식을 먹어 교실을 고치세요!');
+      if (zone.teacherPos) {
+        drawPixelCharacter(gctx, zone.teacherPos.x, zone.teacherPos.y, 1.35, '#4c6ef5', false, true);
       }
+
+      drawPixelMonster(gctx, zone.npc.x, zone.npc.y, zone.npc.type, 1.4);
+      const p = State.player;
+      drawPixelCharacter(gctx, p.x, p.y - p.z, 1.35, State.shirtColor, State.snacksEaten, false);
+      gctx.fillStyle = '#ffd43b'; gctx.font = 'bold 13px "Jua"'; gctx.textAlign = 'center';
+      gctx.fillText(`${State.studentNum}번 ${State.nickname}`, p.x, p.y - p.z - 56);
+      gctx.restore();
     }
 
-    function openFormulaHelp() {
-      SoundFX.click();
-      document.getElementById('formula-modal').classList.remove('hidden');
-      document.getElementById('formula-modal').classList.add('flex');
+    function renderMinimap() {
+      mctx.clearRect(0, 0, miniCanvas.width, miniCanvas.height);
+      const sx = miniCanvas.width / WORLD_W, sy = miniCanvas.height / WORLD_H;
+      mctx.fillStyle = '#fa5252'; mctx.beginPath(); mctx.arc(ZONES[State.currentZone].npc.x * sx, ZONES[State.currentZone].npc.y * sy, 5, 0, Math.PI * 2); mctx.fill();
+      mctx.fillStyle = '#40c057'; mctx.beginPath(); mctx.arc(State.player.x * sx, State.player.y * sy, 5, 0, Math.PI * 2); mctx.fill();
     }
 
-    function closeFormulaHelp() {
-      SoundFX.click();
-      document.getElementById('formula-modal').classList.add('hidden');
-      document.getElementById('formula-modal').classList.remove('flex');
-    }
+    /* 8. SHARED CLOUD + LOCAL MERGED LEADERBOARD */
+    const LOCAL_STORAGE_KEY = 'daegyo_3_1_shared_rankings_v2';
 
-    /* ============================================================================
-       11. 엔딩 크레딧, 내 책상 선물 & 실제 플레이어 랭킹
-       ============================================================================ */
-    const STORAGE_KEY = 'daegyo_3_1_real_player_ranking_v2';
-
-    function finishGameVictory() {
-      state.isGameRunning = false;
-      if (state.timerInterval) clearInterval(state.timerInterval);
-      SoundFX.victory();
-
-      QUESTS.forEach(q => {
-        if (!state.eatenSnacks.includes(q.id)) state.eatenSnacks.push(q.id);
-      });
-
-      const accuracy = state.totalAttempts > 0
-        ? Math.round((state.correctAttempts / state.totalAttempts) * 100)
-        : 100;
-
-      const speedBonus = Math.max(300, 2500 - state.elapsedSeconds * 3);
-      const candyBonus = state.collectedBonuses.length * 300;
-      const totalScore = accuracy * 70 + speedBonus + candyBonus;
-
-      document.getElementById('res-player').textContent = `${state.studentNumber}번 · ${state.nickname}`;
-      document.getElementById('res-accuracy').textContent = `${accuracy}%`;
-      document.getElementById('res-time').textContent = formatTime(state.elapsedSeconds);
-      document.getElementById('res-score').textContent = `${totalScore.toLocaleString()}점`;
-
-      document.getElementById('teacher-praise').textContent =
-        `"3학년 1반 ${state.studentNumber}번 ${state.nickname} 탐험가! 망가진 교실을 멋지게 고쳐주어서 고마워요. ${state.studentNumber}번 책상 위에 특별한 간식 선물을 놓아두었답니다!"`;
-      document.getElementById('desk-gift-label').textContent =
-        `3-1 ${state.studentNumber}번 ${state.nickname} 책상 위 간식 선물 도착!`;
-      document.getElementById('credits-hero-line').textContent =
-        `주인공 탐험가: 대교초등학교 3학년 1반 ${state.studentNumber}번 ${state.nickname} (숨은 사탕 ${state.collectedBonuses.length}/3개 획득)`;
-
-      let realBoard = [];
+    async function syncAndRenderRankings(newRecord = null) {
+      const statusEl = document.getElementById('sync-status-msg');
+      let localList = [];
       try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) realBoard = JSON.parse(saved);
-      } catch (e) {
-        realBoard = [];
-      }
-
-      const myRecord = {
-        runId: `${state.studentNumber}_${state.nickname}_${Date.now()}`,
-        number: state.studentNumber,
-        nickname: state.nickname,
-        accuracy,
-        elapsedSeconds: state.elapsedSeconds,
-        bonusCount: state.collectedBonuses.length,
-        score: totalScore
-      };
-
-      realBoard.push(myRecord);
-      realBoard.sort((a, b) => b.score - a.score || a.elapsedSeconds - b.elapsedSeconds);
-      realBoard = realBoard.slice(0, 30);
-
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(realBoard));
+        const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+        if (raw) localList = JSON.parse(raw);
       } catch (e) {}
+
+      if (newRecord) {
+        localList = localList.filter(r => !(r.num === newRecord.num && r.nickname === newRecord.nickname));
+        localList.push(newRecord);
+        try { localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(localList)); } catch (e) {}
+      }
+
+      let mergedMap = new Map();
+      localList.forEach(r => mergedMap.set(`${r.num}_${r.nickname}`, r));
+
+      if (FIREBASE_DB_URL) {
+        const baseUrl = FIREBASE_DB_URL.replace(/\/$/, '');
+        statusEl.textContent = '🌐 학급 전체 기록 서버와 합산하는 중...';
+        try {
+          if (newRecord) {
+            const key = `student_${newRecord.num}_${encodeURIComponent(newRecord.nickname)}`;
+            await fetch(`${baseUrl}/dges31_rankings/${key}.json`, {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(newRecord)
+            });
+          }
+          const res = await fetch(`${baseUrl}/dges31_rankings.json`);
+          if (res.ok) {
+            const data = await res.json();
+            if (data && typeof data === 'object') {
+              Object.values(data).forEach(r => {
+                if (!r || typeof r.totalScore !== 'number') return;
+                const mapKey = `${r.num}_${r.nickname}`;
+                const prev = mergedMap.get(mapKey);
+                if (!prev || r.totalScore > prev.totalScore || (r.totalScore === prev.totalScore && r.timeSec < prev.timeSec)) {
+                  mergedMap.set(mapKey, r);
+                }
+              });
+            }
+            statusEl.textContent = `✅ 전체 참여 학생 ${mergedMap.size}명의 기록이 실시간 합산되었습니다.`;
+          }
+        } catch (err) {
+          statusEl.textContent = '⚠️ 네트워크 연결 또는 Firebase 권한(테스트 모드)을 확인해 주세요.';
+        }
+      }
+
+      const finalList = Array.from(mergedMap.values()).sort(
+        (a, b) => b.totalScore - a.totalScore || a.timeSec - b.timeSec
+      );
 
       const tbody = document.getElementById('ranking-tbody');
       tbody.innerHTML = '';
-      realBoard.forEach((entry, idx) => {
-        const rank = idx + 1;
-        const medal = rank === 1 ? '🥇 1위' : rank === 2 ? '🥈 2위' : rank === 3 ? '🥉 3위' : `${rank}위`;
-        const isMe = entry.runId === myRecord.runId;
-
+      finalList.forEach((r, idx) => {
+        const isMe = (r.num === State.studentNum && r.nickname === State.nickname);
         const tr = document.createElement('tr');
-        tr.className = isMe ? 'bg-amber-100 text-slate-900' : 'text-slate-700';
+        if (isMe) tr.className = 'me-row';
         tr.innerHTML = `
-          <td class="py-2 px-2 font-game">${medal}</td>
-          <td class="py-2 px-2">${entry.number}번 · ${entry.nickname} ${isMe ? '<span class="text-[10px] bg-blue-600 text-white px-1.5 py-0.5 rounded-full ml-1">이번 기록</span>' : ''}</td>
-          <td class="py-2 px-2 text-center text-emerald-700">${entry.accuracy}%</td>
-          <td class="py-2 px-2 text-center text-blue-700">${formatTime(entry.elapsedSeconds)}</td>
-          <td class="py-2 px-2 text-center text-pink-600">🍬 ${entry.bonusCount || 0}/3</td>
-          <td class="py-2 px-2 text-right font-game text-red-700">${entry.score.toLocaleString()}점</td>
+          <td>${idx + 1}위</td>
+          <td>${r.num}번 ${r.nickname} ${isMe ? '⭐(나)' : ''}</td>
+          <td>${r.accuracy}%</td>
+          <td>${formatTime(r.timeSec)}</td>
+          <td>${r.totalScore}점</td>
         `;
         tbody.appendChild(tr);
       });
+    }
 
-      document.getElementById('wrong-count-badge').textContent = state.wrongRecords.length;
-      const reviewPanel = document.getElementById('panel-review');
-      if (state.wrongRecords.length === 0) {
-        reviewPanel.innerHTML = `
-          <div class="text-center py-6 text-emerald-700 font-game text-lg">
-            🌟 한 번도 틀리지 않고 모든 문제를 완벽하게 해결했어요!
-          </div>
-        `;
+    async function finishGame() {
+      State.gameRunning = false;
+      clearInterval(State.timerInterval);
+      SoundFX.powerUp();
+
+      const accuracy = State.totalAttempts > 0 ? Math.round((State.correctAttempts / State.totalAttempts) * 100) : 100;
+      const timeSec = Math.max(1, State.elapsedSec);
+      const speedBonus = Math.max(0, 300 - timeSec);
+      const totalScore = accuracy * 7 + speedBonus + State.bonusCollected * 30;
+
+      const record = {
+        num: State.studentNum,
+        nickname: State.nickname,
+        accuracy,
+        timeSec,
+        totalScore,
+        updatedAt: Date.now()
+      };
+
+      const tc = document.getElementById('ending-teacher-canvas'), tctx = tc.getContext('2d');
+      tctx.clearRect(0, 0, tc.width, tc.height);
+      drawPixelCharacter(tctx, 38, 72, 1.85, '#4c6ef5', false, true);
+
+      document.getElementById('ending-story-msg').textContent =
+        `"3학년 1반 ${State.studentNum}번 ${State.nickname} 탐험가 덕분에 교실이 모두 복구되었어요! 책상 위 선물 속 간식 맛있게 먹어요!"`;
+      document.getElementById('end-accuracy').textContent = `${accuracy}%`;
+      document.getElementById('end-time').textContent = formatTime(timeSec);
+      document.getElementById('end-total-score').textContent = `${totalScore}점`;
+
+      const reviewBox = document.getElementById('wrong-review-box'), reviewList = document.getElementById('wrong-review-list');
+      if (State.wrongNotes.length > 0) {
+        reviewBox.style.display = 'block';
+        reviewList.innerHTML = State.wrongNotes.map(n => `<li>${n}</li>`).join('');
       } else {
-        reviewPanel.innerHTML = state.wrongRecords.map((r, i) => `
-          <div class="bg-red-50 border border-red-200 rounded-xl p-3 text-xs sm:text-sm">
-            <div class="font-bold text-slate-900 mb-1">Q${i + 1}. ${formatMathHTML(r.question)}</div>
-            <div class="text-red-600 font-bold">내가 고른 답: ${formatMathHTML(r.wrongChoice)}</div>
-            <div class="text-emerald-700 font-bold">정답: ${formatMathHTML(r.correctChoice)}</div>
-            <div class="text-slate-600 mt-1">💡 ${formatMathHTML(r.explanation)}</div>
-          </div>
-        `).join('');
+        reviewBox.style.display = 'none';
       }
 
-      document.getElementById('game-screen').classList.add('hidden');
-      const vic = document.getElementById('victory-screen');
-      vic.classList.remove('hidden');
-      vic.classList.add('flex');
+      document.getElementById('game-screen').classList.remove('active');
+      document.getElementById('ending-screen').classList.add('active');
+
+      await syncAndRenderRankings(record);
     }
 
-    function switchEndTab(tab) {
+    document.getElementById('btn-refresh-rank').addEventListener('click', () => {
       SoundFX.click();
-      const tabRank = document.getElementById('tab-ranking');
-      const tabRev = document.getElementById('tab-review');
-      const panelRank = document.getElementById('panel-ranking');
-      const panelRev = document.getElementById('panel-review');
+      syncAndRenderRankings(null);
+    });
 
-      if (tab === 'ranking') {
-        tabRank.className = 'flex-1 bg-slate-900 text-amber-300 font-game text-base sm:text-lg py-2 rounded-xl border-2 border-slate-900 cursor-pointer';
-        tabRev.className = 'flex-1 bg-white text-slate-700 font-game text-base sm:text-lg py-2 rounded-xl border-2 border-slate-800 cursor-pointer';
-        panelRank.classList.remove('hidden');
-        panelRev.classList.add('hidden');
-      } else {
-        tabRev.className = 'flex-1 bg-slate-900 text-amber-300 font-game text-base sm:text-lg py-2 rounded-xl border-2 border-slate-900 cursor-pointer';
-        tabRank.className = 'flex-1 bg-white text-slate-700 font-game text-base sm:text-lg py-2 rounded-xl border-2 border-slate-800 cursor-pointer';
-        panelRev.classList.remove('hidden');
-        panelRank.classList.add('hidden');
-      }
-    }
-
-    function restartWholeGame() {
+    document.getElementById('btn-replay').addEventListener('click', () => {
       SoundFX.click();
-      state.completedQuests = [];
-      state.eatenSnacks = [];
-      state.collectedBonuses = [];
-      state.elapsedSeconds = 0;
-      state.wrongRecords = [];
-      state.totalAttempts = 0;
-      state.correctAttempts = 0;
-      state.guideTargetQuestId = 0;
+      document.getElementById('ending-screen').classList.remove('active');
+      document.getElementById('title-screen').classList.add('active');
+      renderTitleArtwork();
+    });
 
-      const vic = document.getElementById('victory-screen');
-      vic.classList.add('hidden');
-      vic.classList.remove('flex');
-
-      startGamePlay();
-    }
-
-    let toastTimeout = null;
-    function showToast(msg) {
-      const box = document.getElementById('toast-box');
-      box.textContent = msg;
-      box.classList.remove('hidden');
-      if (toastTimeout) clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => box.classList.add('hidden'), 3200);
-    }
+    window.addEventListener('resize', renderTitleArtwork);
+    renderTitleArtwork();
   </script>
 </body>
 </html>
